@@ -402,7 +402,8 @@ input:focus-visible,
   background: var(--color-background);
 }
 
-.regime-button {
+.regime-button,
+.ownership-button {
   flex: 1;
   min-height: 44px;
   padding: 6px 10px;
@@ -414,7 +415,8 @@ input:focus-visible,
   font-weight: 600;
 }
 
-.regime-button[aria-pressed="true"] {
+.regime-button[aria-pressed="true"],
+.ownership-button[aria-pressed="true"] {
   background: var(--color-lime);
   color: var(--color-background);
 }
@@ -703,5 +705,354 @@ input:focus-visible,
 
   .sensitivity-header h2 {
     font-size: 28px;
+  }
+}
+
+.lots-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.lots-screen [hidden] {
+  display: none !important;
+}
+
+.lots-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lots-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6.5vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+.lots-edge[data-tone="muted"] {
+  color: #8691A0;
+}
+
+.lots-intro {
+  max-width: 720px;
+  margin: 0;
+  color: #C4CBD4;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.lot-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 20px;
+}
+
+.lot-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: var(--color-surface);
+}
+
+.lot-card.is-winner {
+  border: 2px solid;
+}
+
+#lot-e-card.is-winner {
+  border-color: var(--color-lime);
+}
+
+#lot-n-card.is-winner {
+  border-color: var(--color-coral);
+}
+
+.lot-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lot-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lot-card-heading h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.lot-card-heading p {
+  margin: 2px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lot-badge {
+  display: flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--color-background);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.lot-badge-e,
+.higher-tag-e {
+  background: var(--color-lime);
+}
+
+.lot-badge-n,
+.higher-tag-n {
+  background: var(--color-coral);
+}
+
+.higher-tag {
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--color-background);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.lot-total {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.lot-total-note {
+  margin: -10px 0 0;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.lot-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  color: #AEB6C2;
+  font-size: 14px;
+}
+
+.lot-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.lot-facts dt,
+.lot-facts dd {
+  margin: 0;
+}
+
+.lot-facts dd {
+  margin-left: auto;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+
+
+.flip-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: var(--color-surface);
+}
+
+.flip-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.flip-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+#flip-value {
+  color: var(--color-lime);
+}
+
+.flip-header p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.lots-chart-figure {
+  width: 100%;
+  min-width: 0;
+}
+
+.lots-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-legend,
+.chart-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  line-height: 1.5;
+}
+
+.chart-legend {
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.chart-legend-e {
+  color: var(--color-lime);
+}
+
+.chart-legend-n {
+  color: #FF9C80;
+}
+
+.chart-axis {
+  margin-top: 4px;
+  color: #8691A0;
+  font-size: 13px;
+}
+
+.chart-blocked {
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-background);
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.lots-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 28px;
+}
+
+.lots-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.ownership-card,
+.lots-memo-card {
+  flex: 1 1 380px;
+  min-width: 0;
+  border-radius: 24px;
+}
+
+.ownership-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.ownership-toggle .ownership-button {
+  flex-basis: 120px;
+}
+
+.ownership-copy {
+  margin: 0;
+  color: #AEB6C2;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.lots-memo-card {
+  padding: 24px;
+}
+
+.lots-note {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .lots-screen {
+    gap: 32px;
+  }
+
+  .lots-title {
+    font-size: 40px;
+  }
+
+  .lots-intro {
+    font-size: 18px;
+  }
+
+  .lot-card,
+  .flip-card,
+  .ownership-card,
+  .lots-memo-card {
+    padding: 20px;
+  }
+
+  .lot-total {
+    font-size: 42px;
+  }
+
+  .flip-header h2 {
+    font-size: 26px;
+  }
+
+  .lots-controls {
+    gap: 20px;
+  }
+
+  .chart-legend,
+  .chart-axis {
+    font-size: 12px;
   }
 }

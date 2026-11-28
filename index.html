@@ -12,6 +12,7 @@
   <script src="./src/core/exitclock-core.js"></script>
   <script type="module" src="./src/router.js"></script>
   <script type="module" src="./src/app.js"></script>
+  <script type="module" src="./src/lots.js"></script>
 </head>
 <body>
   <div class="site-shell">
@@ -152,7 +153,122 @@
         <p class="workbench-note" id="workbench-assumptions">Federal only; no transaction costs; eligible-gain limit not binding; future treatment assumed 100% exclusion.</p>
       </section>
       <section class="route-section" id="evidence" data-route="evidence" aria-label="Evidence" hidden></section>
-      <section class="route-section" id="lots" data-route="lots" aria-label="Lots" hidden></section>
+      <section class="route-section lots-screen" id="lots" data-route="lots" aria-label="Lots" hidden>
+        <section class="lots-hero" aria-labelledby="lots-title">
+          <p class="eyebrow">ONE FUND · TWO LOTS · EACH BID $1,000,000 TODAY</p>
+          <h1 class="lots-title" id="lots-title"><span id="lots-outcome">Loading lot comparison</span> <span class="lots-edge" id="lots-edge" data-tone="muted"></span></h1>
+          <p class="lots-intro">There is no fixed order. Selling the tax-free lot now defers tax on the other; selling the taxable lot now keeps the exclusion for later growth. Which wins depends on where you think the company is headed.</p>
+        </section>
+
+        <section class="lot-options" aria-label="Lot sale orders">
+          <article class="lot-card" id="lot-e-card">
+            <div class="lot-card-header">
+              <div class="lot-card-heading">
+                <span class="lot-badge lot-badge-e" aria-hidden="true">E</span>
+                <div>
+                  <h2>Sell lot E now, keep N</h2>
+                  <p>E fully excludable · basis $300K</p>
+                </div>
+              </div>
+              <span class="higher-tag higher-tag-e" id="lot-e-higher" hidden>HIGHER</span>
+            </div>
+            <div class="lot-total" id="sell-e-value">—</div>
+            <p class="lot-total-note">Present value of this sale order under the stated assumptions</p>
+            <dl class="lot-facts">
+              <div><dt>Lot E today, gross bid</dt><dd>$1,000,000</dd></div>
+              <div><dt>Kept lot N, later sale value input</dt><dd id="kept-n-input">$1,000,000</dd></div>
+            </dl>
+          </article>
+
+          <article class="lot-card" id="lot-n-card">
+            <div class="lot-card-header">
+              <div class="lot-card-heading">
+                <span class="lot-badge lot-badge-n" aria-hidden="true">N</span>
+                <div>
+                  <h2>Sell lot N now, keep E</h2>
+                  <p>N not excludable · basis $400K</p>
+                </div>
+              </div>
+              <span class="higher-tag higher-tag-n" id="lot-n-higher" hidden>HIGHER</span>
+            </div>
+            <div class="lot-total" id="sell-n-value">—</div>
+            <p class="lot-total-note">Present value of this sale order under the stated assumptions</p>
+            <dl class="lot-facts">
+              <div><dt>Lot N today, gross bid</dt><dd>$1,000,000</dd></div>
+              <div><dt>Kept lot E, later sale value input</dt><dd id="kept-e-input">$1,000,000</dd></div>
+            </dl>
+          </article>
+        </section>
+
+        <section class="flip-card" aria-labelledby="flip-title">
+          <div class="flip-header">
+            <h2 id="flip-title"><span id="flip-lead">The order flips at</span> <span id="flip-value">—</span></h2>
+            <p>Advantage of selling E first, by the lot’s value at sale</p>
+          </div>
+
+          <div class="lots-chart-figure" id="lots-chart-figure">
+            <div class="chart-legend" aria-hidden="true"><span class="chart-legend-e">SELL E FIRST</span><span class="chart-legend-n">SELL N FIRST</span></div>
+            <svg class="lots-chart" id="lots-chart" viewBox="0 0 1000 300" width="100%" role="img" aria-label="Advantage of selling E first">
+              <title id="lots-chart-title">Advantage of selling E first</title>
+              <rect id="chart-e-region" x="0" y="0" width="0" height="300" fill="rgba(212,255,58,0.07)"></rect>
+              <rect id="chart-n-region" x="0" y="0" width="0" height="300" fill="rgba(255,122,89,0.07)"></rect>
+              <line id="chart-zero" x1="0" y1="150" x2="1000" y2="150" stroke="#2A323E" stroke-width="2"></line>
+              <line id="chart-flip-line" x1="0" y1="0" x2="0" y2="300" stroke="#F2F4F7" stroke-width="1.5" stroke-dasharray="4 6" style="display: none"></line>
+              <path id="chart-path" d="" fill="none" stroke="#F2F4F7" stroke-width="4" stroke-linecap="round"></path>
+              <circle id="chart-current-point" cx="0" cy="150" r="11" fill="#D4FF3A" stroke="#0A0D12" stroke-width="4"></circle>
+            </svg>
+            <div class="chart-axis" aria-hidden="true"><span>$0.5M</span><span>$4M</span></div>
+          </div>
+          <p class="chart-blocked" id="lots-chart-blocked" hidden>Not ranked</p>
+
+          <div class="lots-controls">
+            <div class="control-field">
+              <div class="control-label-row">
+                <label for="lots-vh">Value of each lot at the later sale</label>
+                <output id="lots-vh-output" for="lots-vh">$1,000,000</output>
+              </div>
+              <input class="range-input" id="lots-vh" type="range" min="500000" max="4000000" step="50000" value="1000000">
+            </div>
+            <div class="control-field">
+              <div class="control-label-row">
+                <label for="lots-years">Years until the later sale</label>
+                <output id="lots-years-output" for="lots-years">3</output>
+              </div>
+              <input class="range-input" id="lots-years" type="range" min="1" max="7" step="1" value="3">
+            </div>
+            <div class="control-field">
+              <div class="control-label-row">
+                <label for="lots-rate">Discount rate</label>
+                <output id="lots-rate-output" for="lots-rate">15%</output>
+              </div>
+              <input class="range-input" id="lots-rate" type="range" min="5" max="30" step="1" value="15">
+            </div>
+          </div>
+        </section>
+
+        <section class="lots-bottom" aria-label="Ownership and exit memo">
+          <article class="ownership-card">
+            <h2 class="card-label">CROSS-FUND GUARD</h2>
+            <div class="segmented-control ownership-toggle" role="group" aria-label="Who owns the lots">
+              <button class="ownership-button" type="button" data-ownership="same" aria-pressed="true">Same fund</button>
+              <button class="ownership-button" type="button" data-ownership="different" aria-pressed="false">Different funds</button>
+              <button class="ownership-button" type="button" data-ownership="unknown" aria-pressed="false">Unknown</button>
+            </div>
+            <p class="ownership-copy">Lots are ranked only when both sit in the same fund. Across funds, or when ownership is unknown, the choice is an allocation decision and both paths are shown unranked.</p>
+          </article>
+
+          <article class="result-card memo-card lots-memo-card">
+            <h2 class="card-label">PUT IT IN THE EXIT MEMO</h2>
+            <p class="memo-line">“<span id="lots-memo-line">The memo line will appear with the lot comparison.</span>”</p>
+            <div class="copy-row">
+              <button class="copy-button" id="lots-copy-memo" type="button">Copy memo line</button>
+              <span class="copy-status" id="lots-copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </article>
+        </section>
+
+        <p class="workbench-note lots-note">Synthetic case (PRD section 6.5). Both lots are later sold at the same value; federal only; eligible-gain limit not binding; the kept lot is assumed to stay qualified.</p>
+      </section>
       <section class="route-section" id="exit-memo" data-route="exit-memo" aria-label="Exit memo" hidden></section>
       <section class="route-section" id="method" data-route="method" aria-label="Method" hidden></section>
 
