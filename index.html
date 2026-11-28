@@ -40,7 +40,117 @@
     </header>
 
     <main class="site-main" id="main-content">
-      <section class="route-section" id="workbench" data-route="workbench" aria-label="Workbench"></section>
+      <section class="route-section workbench" id="workbench" data-route="workbench" aria-label="Workbench">
+        <section class="workbench-hero" aria-labelledby="workbench-verdict">
+          <div class="hero-copy">
+            <p class="eyebrow">A $1,000,000 BID · $200,000 BASIS · <span id="regime-label">PRE-JULY 2025 STOCK</span></p>
+            <h1 class="verdict" id="workbench-verdict">
+              <span id="verdict-lead">Loading comparison</span>
+              <span id="verdict-number" data-tone="lime"></span>
+            </h1>
+            <p class="hero-body" id="verdict-body">The Workbench compares selling now with waiting under the stated assumptions.</p>
+            <div class="result-pills">
+              <span class="result-pill">Break-even price <strong id="break-even-value">—</strong> <span id="break-even-change"></span></span>
+              <span class="result-pill">Sell now nets <strong id="sell-now-value">—</strong></span>
+            </div>
+          </div>
+
+          <div class="months-dial-wrap">
+            <div class="months-dial">
+              <svg id="months-dial-svg" viewBox="0 0 340 340" role="img" aria-label="6 months until the next QSBS step">
+                <title id="dial-title">6 months until the next QSBS step</title>
+                <circle cx="170" cy="170" r="150" fill="none" stroke="#1A2029" stroke-width="22"></circle>
+                <circle id="dial-progress" cx="170" cy="170" r="150" pathLength="24" fill="none" stroke="#D4FF3A" stroke-width="22" stroke-linecap="round" stroke-dasharray="18 24" transform="rotate(-90 170 170)"></circle>
+                <circle cx="170" cy="170" r="118" fill="none" stroke="#1E242E" stroke-width="1" stroke-dasharray="2 8"></circle>
+              </svg>
+              <div class="dial-content" aria-hidden="true">
+                <span class="dial-number" id="dial-months">6</span>
+                <span class="dial-label">MONTHS TO</span>
+                <span class="dial-milestone" id="dial-milestone">100% exclusion</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="assumptions-card" aria-label="Assumptions">
+          <div class="control-field">
+            <div class="control-label-row">
+              <label for="buyer">Chance a buyer is still there</label>
+              <output id="buyer-output" for="buyer">60%</output>
+            </div>
+            <input class="range-input" id="buyer" type="range" min="0" max="100" step="5" value="60">
+          </div>
+          <div class="control-field">
+            <div class="control-label-row">
+              <label for="unsold">Unsold stake worth (of today’s bid)</label>
+              <output id="unsold-output" for="unsold">50%</output>
+            </div>
+            <input class="range-input" id="unsold" type="range" min="0" max="100" step="5" value="50">
+          </div>
+          <div class="control-field">
+            <div class="control-label-row">
+              <label for="months">Months to the milestone</label>
+              <output id="months-output" for="months">6</output>
+            </div>
+            <input class="range-input" id="months" type="range" min="1" max="24" step="1" value="6">
+          </div>
+          <div class="control-field">
+            <div class="control-label-row">
+              <label for="rate">Discount rate</label>
+              <output id="rate-output" for="rate">15%</output>
+            </div>
+            <input class="range-input" id="rate" type="range" min="5" max="30" step="1" value="15">
+          </div>
+          <div class="control-field">
+            <span class="control-label">Which QSBS step</span>
+            <div class="segmented-control" role="group" aria-label="QSBS regime">
+              <button class="regime-button" id="regime-pre" type="button" data-e0="0" aria-pressed="true">0% → 100%</button>
+              <button class="regime-button" id="regime-post" type="button" data-e0="0.75" aria-pressed="false">75% → 100%</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="results-grid" aria-label="Flat-price results">
+          <article class="result-card flat-card">
+            <h2 class="card-label">IF THE PRICE STAYS FLAT</h2>
+            <div class="flat-row">
+              <div class="flat-value-row"><span>Sell now</span><span class="mono" id="flat-now-value">—</span></div>
+              <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="bar-now"></div></div>
+            </div>
+            <div class="flat-row">
+              <div class="flat-value-row"><span>Wait (today’s value)</span><span class="mono" id="flat-wait-value">—</span></div>
+              <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="bar-wait"></div></div>
+            </div>
+          </article>
+
+          <article class="result-card cost-card">
+            <h2 class="card-label">COST OF WAITING</h2>
+            <div class="cost-value" id="cost-of-waiting" data-tone="coral">—</div>
+            <p class="card-description">Sell-now value minus the probability-weighted, discounted value of waiting at a flat price. Positive means waiting gives up value.</p>
+          </article>
+
+          <article class="result-card memo-card">
+            <h2 class="card-label">PUT IT IN THE EXIT MEMO</h2>
+            <p class="memo-line">“<span id="memo-line">The memo line will appear with the comparison.</span>”</p>
+            <div class="copy-row">
+              <button class="copy-button" id="copy-memo" type="button">Copy memo line</button>
+              <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </article>
+        </section>
+
+        <section class="sensitivity" aria-labelledby="sensitivity-heading">
+          <div class="sensitivity-header">
+            <h2 id="sensitivity-heading">How much the price must move</h2>
+            <p>Tap a cell to load it. Green: waiting survives a drop. Orange: the price must rise.</p>
+          </div>
+          <div class="sensitivity-scroll" tabindex="0" role="region" aria-label="Price sensitivity grid; scroll horizontally for more columns">
+            <div class="sensitivity-grid" id="sensitivity-grid"></div>
+          </div>
+        </section>
+
+        <p class="workbench-note" id="workbench-assumptions">Federal only; no transaction costs; eligible-gain limit not binding; future treatment assumed 100% exclusion.</p>
+      </section>
       <section class="route-section" id="evidence" data-route="evidence" aria-label="Evidence" hidden></section>
       <section class="route-section" id="lots" data-route="lots" aria-label="Lots" hidden></section>
       <section class="route-section" id="exit-memo" data-route="exit-memo" aria-label="Exit memo" hidden></section>
