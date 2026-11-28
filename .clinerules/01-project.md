@@ -8,7 +8,7 @@ ExitClock is a static, open-source research prototype. Given a bid for venture s
 ## Hard rules
 1. **Never change the maths.** All calculations live in `src/core/exitclock-core.js`. Import it and call its functions (`compare`, `breakEven`, `partialSales`, `lotChoice`, `saleValues`, `federalTax`, `validate`, `eligibleGainLimit`). Never reimplement, simplify or "fix" a formula in UI code. If the engine seems wrong, stop and say so.
 2. **Run the tests after every change:** `npm test` (56 engine tests) and `python3 tests/oracle.py`. Never edit a test to make it pass.
-3. **Never invent facts.** Company histories in `data/companies/*.json` are hand-entered by the maintainer from cited public sources. If a field is unknown, leave it `null`. Do not fill in funding rounds, dates, amounts or QSBS status.
+3. **Never invent facts.** Company data in `data/companies/*.json` comes only from cited public sources and is reviewed by the maintainer. Do not add or change any fact without a source. Unknown stays `null`. Do not fill in funding rounds, dates, amounts or QSBS status.
 4. **Scope is frozen** (PRD section 10). Build: Workbench, Evidence, Lots, Exit memo, Method. Do not add: databases, auth, live data feeds, AI extraction, integrations, or analytics.
 5. **Stack:** plain HTML, CSS and ES modules, no framework, no build step, no runtime dependencies. Deploys as static files.
 6. **Every screen shows** the banner "Synthetic numbers · Rules unreviewed" and the footer disclaimer: not tax, legal or investment advice; ExitClock does not determine QSBS status or recommend a sale, hold or price.

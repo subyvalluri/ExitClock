@@ -1,0 +1,119 @@
+{
+  "company": "Bluesky",
+  "is_synthetic": false,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "TechCrunch: Bluesky raises $15M Series A (Oct 24, 2024)",
+      "url": "https://techcrunch.com/2024/10/24/bluesky-raises-15m-series-a-plans-to-launch-subscriptions",
+      "accessed": "2026-11-28",
+      "quality": "secondary"
+    },
+    {
+      "id": "s2",
+      "title": "MediaPost: Bluesky Announces $100M Raise (seed $8M 2023 led by Neo)",
+      "url": "https://www.mediapost.com/publications/article/413657/bluesky-announces-100m-raise-to-scale-develop.html",
+      "accessed": "2026-11-28",
+      "quality": "secondary"
+    },
+    {
+      "id": "s3",
+      "title": "Bluesky blog: 2025 $100M Series B (Mar 19, 2026)",
+      "url": "https://bsky.social/about/blog/03-19-2026-series-b",
+      "accessed": "2026-11-28",
+      "quality": "primary"
+    },
+    {
+      "id": "s4",
+      "title": "GeekWire: Bluesky discloses $100M Series B (investors incl. Alumni Ventures)",
+      "url": "https://geekwire.com/2026/bluesky-discloses-100m-series-b-round-raised-last-year",
+      "accessed": "2026-11-28",
+      "quality": "secondary"
+    }
+  ],
+  "financings": [
+    {
+      "label": "Seed",
+      "date": null,
+      "date_note": "2023",
+      "announced_amount_usd": 8000000,
+      "source": "s2",
+      "evidence": "fact-secondary"
+    },
+    {
+      "label": "Series A",
+      "date": "2024-10-24",
+      "announced_amount_usd": 15000000,
+      "source": "s1",
+      "evidence": "fact-secondary"
+    },
+    {
+      "label": "Series B",
+      "date": null,
+      "date_note": "Closed April 2025; announced 2026-03-19",
+      "announced_amount_usd": 100000000,
+      "source": "s3",
+      "evidence": "fact-primary"
+    }
+  ],
+  "events": [],
+  "av_participation": {
+    "stated": true,
+    "source": "s4",
+    "evidence": "fact-secondary",
+    "note": "Named as a Series B participant"
+  },
+  "conditions": {
+    "C1": {
+      "status": "insufficient",
+      "note": "No cited fact on entity or tax classification in the sources reviewed. Any public-benefit-corporation status, and its tax treatment, is for counsel.",
+      "source": null
+    },
+    "C2": {
+      "status": "insufficient",
+      "note": "Press coverage describes company financings. Whether any specific lot was acquired at original issuance is not public.",
+      "source": null
+    },
+    "C3": {
+      "status": "insufficient",
+      "note": "Announced cumulative raises are a weak proxy. Cash is spent, and basis is not value. Not observable.",
+      "source": null
+    },
+    "C4": {
+      "status": "potential-concern",
+      "note": "A $100M Series B closed in April 2025 (announced Mar 19, 2026) [s3]. Closed before July 4, 2025, so the $50M limit applies to that stock. Indicator only, not gross assets.",
+      "source": "s3"
+    },
+    "C5": {
+      "status": "insufficient",
+      "note": "Not observable from public data.",
+      "source": null
+    },
+    "C6": {
+      "status": "insufficient",
+      "note": "Public description does not by itself raise an excluded-field question. Classification is for counsel.",
+      "source": null
+    },
+    "C7": {
+      "status": "insufficient",
+      "note": "Redemptions are not observable publicly.",
+      "source": null
+    },
+    "C8": {
+      "status": "insufficient",
+      "note": "Requires LP admission dates. Shown as a requirement only.",
+      "source": null
+    },
+    "C9": {
+      "status": "insufficient",
+      "note": "No lot acquisition date is a validated public fact, so no exclusion fraction is applied.",
+      "source": null
+    },
+    "C10": {
+      "status": "insufficient",
+      "note": "Unknown unless a hypothetical prior gain and basis are entered.",
+      "source": null
+    }
+  },
+  "_rule": "Researched from cited public sources on 2026-11-28; maintainer must spot-check before publishing. Unknown = null. Never an overall eligibility label. Round sizes are announced figures, not gross assets."
+}

@@ -1,0 +1,149 @@
+{
+  "company": "TRM Labs",
+  "is_synthetic": false,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "The Block: TRM Labs raises $14 million Series A (Jun 17, 2021)",
+      "url": "https://www.theblock.co/news/deals/2021-06-17-blockchain-analytics-firm-trm-labs-raises-14-million-series-a-108737",
+      "accessed": "2026-11-28",
+      "quality": "secondary"
+    },
+    {
+      "id": "s2",
+      "title": "PayPal newsroom: TRM Labs Raises $14 Million Series A (Jun 17, 2021)",
+      "url": "https://newsroom.paypal-corp.com/2021-06-17-TRM-Labs-Raises-14-Million-Series-A-Funding-Round",
+      "accessed": "2026-11-28",
+      "quality": "primary"
+    },
+    {
+      "id": "s3",
+      "title": "TRM Labs blog: Announcing Our Series B Financing Led By Tiger Global",
+      "url": "https://www.trmlabs.com/post/announcing-our-series-b-fundraise-led-by-tiger-global",
+      "accessed": "2026-11-28",
+      "quality": "primary"
+    },
+    {
+      "id": "s4",
+      "title": "Decrypt: TRM Labs Raises $70M (Series B extension)",
+      "url": "https://decrypt.co/113990?amp=1",
+      "accessed": "2026-11-28",
+      "quality": "secondary"
+    },
+    {
+      "id": "s5",
+      "title": "TRM Labs blog: $70M Series C",
+      "url": "https://www.trmlabs.com/resources/blog/trm-labs-announces-70m-series-c-to-scale-ai-solutions-to-disrupt-criminal-networks-and-counter-national-security-threats",
+      "accessed": "2026-11-28",
+      "quality": "primary"
+    },
+    {
+      "id": "s6",
+      "title": "SiliconANGLE: TRM Labs raises $70M at $1B valuation (Feb 4, 2026)",
+      "url": "https://siliconangle.com/?p=729989",
+      "accessed": "2026-11-28",
+      "quality": "secondary"
+    }
+  ],
+  "financings": [
+    {
+      "label": "Pre-seed / seed",
+      "date": null,
+      "date_note": "Before and in 2019 per The Block [s1]: $1.7M, then $4.2M in 2019",
+      "announced_amount_usd": null,
+      "source": "s1",
+      "evidence": "fact-secondary"
+    },
+    {
+      "label": "Series A",
+      "date": "2021-06-17",
+      "announced_amount_usd": 14000000,
+      "source": "s2",
+      "evidence": "fact-primary"
+    },
+    {
+      "label": "Series B",
+      "date": null,
+      "date_note": "December 2021 per [s4]",
+      "announced_amount_usd": 60000000,
+      "source": "s3",
+      "evidence": "fact-primary"
+    },
+    {
+      "label": "Series B extension",
+      "date": null,
+      "date_note": "November 2022 per [s6]",
+      "announced_amount_usd": 70000000,
+      "source": "s4",
+      "evidence": "fact-secondary"
+    },
+    {
+      "label": "Series C",
+      "date": "2026-02-04",
+      "announced_amount_usd": 70000000,
+      "source": "s5",
+      "evidence": "fact-primary",
+      "note": "Valuation $1B"
+    }
+  ],
+  "events": [],
+  "av_participation": {
+    "stated": null,
+    "source": null,
+    "evidence": null,
+    "note": "Not verified in sources reviewed"
+  },
+  "conditions": {
+    "C1": {
+      "status": "insufficient",
+      "note": "A news report refers to 'TRM Labs Inc.' [s6]. A corporate name does not establish C-corporation tax status.",
+      "source": "s6"
+    },
+    "C2": {
+      "status": "insufficient",
+      "note": "Press coverage describes company financings. Whether any specific lot was acquired at original issuance is not public.",
+      "source": null
+    },
+    "C3": {
+      "status": "insufficient",
+      "note": "Announced cumulative raises are a weak proxy. Cash is spent, and basis is not value. Not observable.",
+      "source": null
+    },
+    "C4": {
+      "status": "potential-concern",
+      "note": "$60M Series B (Dec 2021) [s3], $70M Series B extension (2022) [s4] and $70M Series C (Feb 2026) [s5] each exceed $50M. Indicators only, not gross assets. Relevant to stock issued in or after those rounds.",
+      "source": "s3"
+    },
+    "C5": {
+      "status": "insufficient",
+      "note": "Not observable from public data.",
+      "source": null
+    },
+    "C6": {
+      "status": "insufficient",
+      "note": "Public description does not by itself raise an excluded-field question. Classification is for counsel.",
+      "source": null
+    },
+    "C7": {
+      "status": "insufficient",
+      "note": "Redemptions are not observable publicly.",
+      "source": null
+    },
+    "C8": {
+      "status": "insufficient",
+      "note": "Requires LP admission dates. Shown as a requirement only.",
+      "source": null
+    },
+    "C9": {
+      "status": "insufficient",
+      "note": "No lot acquisition date is a validated public fact, so no exclusion fraction is applied.",
+      "source": null
+    },
+    "C10": {
+      "status": "insufficient",
+      "note": "Unknown unless a hypothetical prior gain and basis are entered.",
+      "source": null
+    }
+  },
+  "_rule": "Researched from cited public sources on 2026-11-28; maintainer must spot-check before publishing. Unknown = null. Never an overall eligibility label. Round sizes are announced figures, not gross assets."
+}

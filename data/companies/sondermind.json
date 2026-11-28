@@ -1,0 +1,119 @@
+{
+  "company": "SonderMind",
+  "is_synthetic": false,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "MobiHealthNews: SonderMind raises $2.5M seed",
+      "url": "https://www.mobihealthnews.com/news/digital-network-behavioral-health-sondermind-raises-25m",
+      "accessed": "2026-11-28",
+      "quality": "secondary"
+    },
+    {
+      "id": "s2",
+      "title": "Business Wire: SonderMind Raises $27 Million (Apr 6, 2020)",
+      "url": "https://www.businesswire.com/news/home/20200406005478/en/SonderMind-Raises-27-Million-Expand-Accessible-Behavioral",
+      "accessed": "2026-11-28",
+      "quality": "primary"
+    },
+    {
+      "id": "s3",
+      "title": "Business Wire: SonderMind Raises $150 Million (Jul 28, 2021)",
+      "url": "https://www.businesswire.com/news/home/20210728005302/en/Technology-Driven-Behavioral-Health-Company-SonderMind-Raises-150-Million-to-Expand-Mission-of-Improving-Clinical-Outcomes",
+      "accessed": "2026-11-28",
+      "quality": "primary"
+    },
+    {
+      "id": "s4",
+      "title": "CB Insights: SonderMind financials (investor list incl. Alumni Ventures)",
+      "url": "https://www.cbinsights.com/company/sondermind/financials",
+      "accessed": "2026-11-28",
+      "quality": "aggregator"
+    }
+  ],
+  "financings": [
+    {
+      "label": "Seed",
+      "date": null,
+      "date_note": "2018; CB Insights lists first funding 2018-05-07 [s4]",
+      "announced_amount_usd": 2500000,
+      "source": "s1",
+      "evidence": "fact-secondary"
+    },
+    {
+      "label": "Series B",
+      "date": "2020-04-06",
+      "announced_amount_usd": 27000000,
+      "source": "s2",
+      "evidence": "fact-primary"
+    },
+    {
+      "label": "Series C",
+      "date": "2021-07-28",
+      "announced_amount_usd": 150000000,
+      "source": "s3",
+      "evidence": "fact-primary",
+      "note": "Company states total raised to date $183M"
+    }
+  ],
+  "events": [],
+  "av_participation": {
+    "stated": true,
+    "source": "s4",
+    "evidence": "aggregator",
+    "note": "Listed as an investor; rounds not specified"
+  },
+  "conditions": {
+    "C1": {
+      "status": "insufficient",
+      "note": "A Business Wire release lists 'SonderMind Inc.' as the contact entity [s3]. A corporate name does not establish C-corporation tax status.",
+      "source": "s3"
+    },
+    "C2": {
+      "status": "insufficient",
+      "note": "Press coverage describes company financings. Whether any specific lot was acquired at original issuance is not public.",
+      "source": null
+    },
+    "C3": {
+      "status": "insufficient",
+      "note": "Announced cumulative raises are a weak proxy. Cash is spent, and basis is not value. Not observable.",
+      "source": null
+    },
+    "C4": {
+      "status": "potential-concern",
+      "note": "A $150,000,000 Series C was announced in July 2021 [s3]. Indicator only: announced round size is not statutory gross assets and is not a disqualifier. Relevant to stock issued in or after that round (pre-July 2025 limit $50M).",
+      "source": "s3"
+    },
+    "C5": {
+      "status": "insufficient",
+      "note": "Not observable from public data.",
+      "source": null
+    },
+    "C6": {
+      "status": "potential-concern",
+      "note": "The company describes itself as a behavioral health company [s3]. Health is a field the statute can exclude; whether that applies is a question for counsel, not a finding.",
+      "source": "s3"
+    },
+    "C7": {
+      "status": "insufficient",
+      "note": "Redemptions are not observable publicly.",
+      "source": null
+    },
+    "C8": {
+      "status": "insufficient",
+      "note": "Requires LP admission dates. Shown as a requirement only.",
+      "source": null
+    },
+    "C9": {
+      "status": "insufficient",
+      "note": "No lot acquisition date is a validated public fact, so no exclusion fraction is applied.",
+      "source": null
+    },
+    "C10": {
+      "status": "insufficient",
+      "note": "Unknown unless a hypothetical prior gain and basis are entered.",
+      "source": null
+    }
+  },
+  "_rule": "Researched from cited public sources on 2026-11-28; maintainer must spot-check before publishing. Unknown = null. Never an overall eligibility label. Round sizes are announced figures, not gross assets."
+}

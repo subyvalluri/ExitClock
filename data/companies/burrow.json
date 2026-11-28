@@ -1,0 +1,157 @@
+{
+  "company": "Burrow",
+  "is_synthetic": false,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "citybizlist: Burrow raises $4.3M seed",
+      "url": "https://citybizlist.com/article/456194/burrow-raises-43m-seed",
+      "accessed": "2026-11-28",
+      "quality": "secondary"
+    },
+    {
+      "id": "s2",
+      "title": "TechCrunch: Modular sofa startup Burrow raises $14M (Mar 21, 2018)",
+      "url": "https://techcrunch.com/2018/03/21/burrow-series-a/",
+      "accessed": "2026-11-28",
+      "quality": "secondary"
+    },
+    {
+      "id": "s3",
+      "title": "TechCrunch: Furniture startup Burrow raises $25M",
+      "url": "https://techcrunch.com/?p=2116456",
+      "accessed": "2026-11-28",
+      "quality": "secondary"
+    },
+    {
+      "id": "s4",
+      "title": "PR Newswire: Havenly Brands Acquires Burrow (Oct 16, 2024)",
+      "url": "https://prnewswire.com/news-releases/havenly-brands-acquires-burrow-paving-the-way-for-unmatched-growth-in-home-retail-302277371.html",
+      "accessed": "2026-11-28",
+      "quality": "primary"
+    },
+    {
+      "id": "s5",
+      "title": "startupintros: Burrow Series B $9M (Jul 2019)",
+      "url": "https://startupintros.com/news/2019-07-01-burrow-series-b",
+      "accessed": "2026-11-28",
+      "quality": "aggregator"
+    },
+    {
+      "id": "s6",
+      "title": "Employbl: Burrow funding rounds (investor lists incl. Alumni Ventures)",
+      "url": "https://employbl.com/companies/Burrow/funding-rounds",
+      "accessed": "2026-11-28",
+      "quality": "aggregator"
+    },
+    {
+      "id": "s7",
+      "title": "CB Insights: Burrow financials (Series C date)",
+      "url": "https://www.cbinsights.com/company/burrow1/financials",
+      "accessed": "2026-11-28",
+      "quality": "aggregator"
+    }
+  ],
+  "financings": [
+    {
+      "label": "Seed",
+      "date": null,
+      "date_note": "December 2017 per TechCrunch [s2] ('end of last year')",
+      "announced_amount_usd": 4300000,
+      "source": "s1",
+      "evidence": "fact-secondary"
+    },
+    {
+      "label": "Series A",
+      "date": "2018-03-21",
+      "announced_amount_usd": 14000000,
+      "source": "s2",
+      "evidence": "fact-secondary"
+    },
+    {
+      "label": "Series B",
+      "date": null,
+      "date_note": "July 2019 per aggregator",
+      "announced_amount_usd": 9000000,
+      "source": "s5",
+      "evidence": "aggregator",
+      "note": "Low-quality source; verify before use"
+    },
+    {
+      "label": "Series C",
+      "date": null,
+      "date_note": "2021-02-23 per CB Insights [s7]",
+      "announced_amount_usd": 25000000,
+      "source": "s3",
+      "evidence": "fact-secondary"
+    }
+  ],
+  "events": [
+    {
+      "type": "acquisition",
+      "date": "2024-10-16",
+      "note": "Acquired by Havenly Brands; terms not disclosed",
+      "source": "s4",
+      "evidence": "fact-primary"
+    }
+  ],
+  "av_participation": {
+    "stated": true,
+    "source": "s6",
+    "evidence": "aggregator",
+    "note": "Listed in Series B and Series C investor lists"
+  },
+  "conditions": {
+    "C1": {
+      "status": "insufficient",
+      "note": "An aggregator profile names 'Burrow, Inc.' [s6]. A corporate name does not establish C-corporation tax status.",
+      "source": "s6"
+    },
+    "C2": {
+      "status": "insufficient",
+      "note": "Press coverage describes company financings. Whether any specific lot was acquired at original issuance is not public.",
+      "source": null
+    },
+    "C3": {
+      "status": "insufficient",
+      "note": "Announced cumulative raises are a weak proxy. Cash is spent, and basis is not value. Not observable.",
+      "source": null
+    },
+    "C4": {
+      "status": "insufficient",
+      "note": "Largest announced round found is $25M (Series C, 2021) [s3]; TechCrunch reports $55M raised in total by then. This does not show gross assets above $50M, but gross assets are not observable.",
+      "source": "s3"
+    },
+    "C5": {
+      "status": "insufficient",
+      "note": "Not observable from public data.",
+      "source": null
+    },
+    "C6": {
+      "status": "insufficient",
+      "note": "Public description does not by itself raise an excluded-field question. Classification is for counsel.",
+      "source": null
+    },
+    "C7": {
+      "status": "insufficient",
+      "note": "Redemptions are not observable publicly.",
+      "source": null
+    },
+    "C8": {
+      "status": "insufficient",
+      "note": "Requires LP admission dates. Shown as a requirement only.",
+      "source": null
+    },
+    "C9": {
+      "status": "insufficient",
+      "note": "No lot acquisition date is public. Note the Oct 2024 acquisition by Havenly Brands [s4]: its effect on any holder's position depends on the deal's form, which was not disclosed. Question for counsel.",
+      "source": "s4"
+    },
+    "C10": {
+      "status": "insufficient",
+      "note": "Unknown unless a hypothetical prior gain and basis are entered.",
+      "source": null
+    }
+  },
+  "_rule": "Researched from cited public sources on 2026-11-28; maintainer must spot-check before publishing. Unknown = null. Never an overall eligibility label. Round sizes are announced figures, not gross assets."
+}

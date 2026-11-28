@@ -1,0 +1,113 @@
+{
+  "company": "Wasabi Technologies",
+  "is_synthetic": false,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Business Wire: Wasabi Completes Series D Round with $15M in New Funding (Dec 6, 2022)",
+      "url": "https://www.businesswire.com/news/home/20221206006113/en",
+      "accessed": "2026-11-28",
+      "quality": "primary"
+    },
+    {
+      "id": "s2",
+      "title": "Wasabi press release: Wasabi Raises $70M in New Equity (Jan 13, 2026)",
+      "url": "https://wasabi.com/company/newsroom/press-releases/wasabi-raises-70m-in-new-equity-to-power-the-next-era-of-data-infrastructure",
+      "accessed": "2026-11-28",
+      "quality": "primary"
+    },
+    {
+      "id": "s3",
+      "title": "Business Wire via STT: Wasabi Closes $250 Million in New Funding (Sep 27, 2022)",
+      "url": "https://sttinfo.fi/tiedote/69952661/wasabi-technologies-closes-250-million-in-new-funding-to-usher-in-the-future-of-cloud-storage?publisherId=58763726",
+      "accessed": "2026-11-28",
+      "quality": "primary"
+    }
+  ],
+  "financings": [
+    {
+      "label": "Series D (initial)",
+      "date": "2022-09-27",
+      "announced_amount_usd": 125000000,
+      "source": "s1",
+      "evidence": "fact-primary",
+      "note": "Release of Sep 27, 2022 describes $250M in new funding [s3]; the Dec 2022 release identifies $125M of it as equity [s1]. The remainder's form is not stated in the sources reviewed."
+    },
+    {
+      "label": "Series D (extension)",
+      "date": "2022-12-06",
+      "announced_amount_usd": 15000000,
+      "source": "s1",
+      "evidence": "fact-primary"
+    },
+    {
+      "label": "Equity round",
+      "date": "2026-01-13",
+      "announced_amount_usd": 70000000,
+      "source": "s2",
+      "evidence": "fact-primary",
+      "note": "Valuation $1.8B; company states total funding over $600M"
+    }
+  ],
+  "financings_note": "Earlier rounds (pre-2022) not yet researched.",
+  "events": [],
+  "av_participation": {
+    "stated": null,
+    "source": null,
+    "evidence": null,
+    "note": "Not verified in sources reviewed"
+  },
+  "conditions": {
+    "C1": {
+      "status": "insufficient",
+      "note": "No cited fact on entity or tax classification.",
+      "source": null
+    },
+    "C2": {
+      "status": "insufficient",
+      "note": "Press coverage describes company financings. Whether any specific lot was acquired at original issuance is not public.",
+      "source": null
+    },
+    "C3": {
+      "status": "insufficient",
+      "note": "Announced cumulative raises are a weak proxy. Cash is spent, and basis is not value. Not observable.",
+      "source": null
+    },
+    "C4": {
+      "status": "potential-concern",
+      "note": "Series D equity of $125M (Sep 2022) plus $15M (Dec 2022) totalling $140M [s1], and a $70M equity round (Jan 2026) [s2]. Indicators only, not gross assets. Relevant to stock issued in or after those rounds.",
+      "source": "s1"
+    },
+    "C5": {
+      "status": "insufficient",
+      "note": "Not observable from public data.",
+      "source": null
+    },
+    "C6": {
+      "status": "insufficient",
+      "note": "Public description does not by itself raise an excluded-field question. Classification is for counsel.",
+      "source": null
+    },
+    "C7": {
+      "status": "insufficient",
+      "note": "Redemptions are not observable publicly.",
+      "source": null
+    },
+    "C8": {
+      "status": "insufficient",
+      "note": "Requires LP admission dates. Shown as a requirement only.",
+      "source": null
+    },
+    "C9": {
+      "status": "insufficient",
+      "note": "No lot acquisition date is a validated public fact, so no exclusion fraction is applied.",
+      "source": null
+    },
+    "C10": {
+      "status": "insufficient",
+      "note": "Unknown unless a hypothetical prior gain and basis are entered.",
+      "source": null
+    }
+  },
+  "_rule": "Researched from cited public sources on 2026-11-28; maintainer must spot-check before publishing. Unknown = null. Never an overall eligibility label. Round sizes are announced figures, not gross assets."
+}
