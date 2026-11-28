@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ExitClock exit memo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
+<style>
+body{margin:0;background:#0A0D12}
+a{color:#D4FF3A}a:hover{color:#ECFF9E}
+input[type=range]{width:100%;accent-color:#D4FF3A;height:28px;cursor:pointer}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #D4FF3A;outline-offset:3px}
+</style>
+</helmet>
+<div style="background: #0A0D12; color: #F2F4F7; font-family: 'Geist', system-ui, sans-serif; min-height: 100vh; box-sizing: border-box">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 40px; border-bottom: 1px solid #1E242E">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="#2A323E" stroke-width="3"></circle><path d="M15 3 A12 12 0 0 1 27 15" fill="none" stroke="#D4FF3A" stroke-width="3" stroke-linecap="round"></path><path d="M15 9 V15 L19 18" fill="none" stroke="#F2F4F7" stroke-width="2" stroke-linecap="round"></path></svg>
+      <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em">ExitClock</span>
+    </div>
+    <nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 4px; background: #12161D; border: 1px solid #1E242E; border-radius: 999px; padding: 4px">
+      <a href="#" style="color: #9AA4B2; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px">Overview</a>
+      <a href="Evidence.dc.html" style="color: #9AA4B2; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px">Evidence</a>
+      <a href="Main.dc.html" style="color: #9AA4B2; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px">Workbench</a>
+      <a href="Lots.dc.html" style="color: #9AA4B2; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px">Lots</a>
+      <a href="#" aria-current="page" style="color: #0A0D12; background: #D4FF3A; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600">Exit memo</a>
+      <a href="#" style="color: #9AA4B2; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px">Method</a>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 8px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #FFB199; border: 1px dashed #5A3A30; border-radius: 999px; padding: 8px 14px">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: #FF7A59"></span>SYNTHETIC LOT · RULES UNREVIEWED
+    </div>
+  </header>
+
+  <main style="max-width: 1320px; margin: 0 auto; padding: 40px 40px 64px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+    <article aria-label="Exit memorandum" style="flex: 999 1 640px; min-width: 0; background: #F7F6F1; color: #14171C; border-radius: 28px; padding: 56px clamp(24px, 5vw, 64px); display: flex; flex-direction: column; gap: 36px; box-sizing: border-box">
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #5B6370">EXIT MEMORANDUM · PREPARED 27 NOV 2026 · RULES 1.2.0</span>
+          <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 0.98; letter-spacing: -0.035em">Lot X: sell now, or wait <span style="background: #D4FF3A; padding: 0 10px; border-radius: 10px">17 days</span>?</h1>
+        </div>
+        <span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #B23A1C; border: 2px solid #B23A1C; border-radius: 8px; padding: 6px 10px; transform: rotate(-4deg)">SYNTHETIC</span>
+      </div>
+
+      <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+        <div style="background: #14171C; color: #F2F4F7; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #9AA4B2">SELL NOW NETS</span>
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.02em">$809,600</span>
+          <span style="font-size: 13px; color: #9AA4B2">after federal tax</span>
+        </div>
+        <div style="background: #D4FF3A; color: #0A0D12; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.1em">BREAK-EVEN PRICE</span>
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.02em">{{pstar}}</span>
+          <span style="font-size: 13px">{{pstarNote}}</span>
+        </div>
+        <div style="background: #EAE8E0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #4A515C">IF A BUYER IS CERTAIN</span>
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.02em">−18.5%</span>
+          <span style="font-size: 13px; color: #4A515C">price drop waiting survives</span>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em">1 · Decision requested</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #2B3038">Accept, decline or defer a hypothetical bid of $1,000,000 for Lot X ($200,000 basis). Lot X is synthetic and is not a lot of SonderMind. ExitClock compares the alternatives; it does not recommend one.</p>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em">2 · Timeline</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border-top: 3px solid #14171C">
+          <sc-for list="{{timeline}}" as="m" hint-placeholder-count="4">
+            <div style="padding: 14px 14px 0 0; display: flex; flex-direction: column; gap: 6px; border-left: 3px solid {{m.edge}}; padding-left: 12px; margin-top: 14px">
+              <span style="font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 600">{{m.date}}</span>
+              <span style="font-size: 15px; font-weight: 600">{{m.title}}</span>
+              <span style="font-size: 13px; line-height: 1.45; color: #4A515C">{{m.note}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em">3 · Economics</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #2B3038">{{econLine}}</p>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Sell now</span><span style="font-family: 'Geist Mono', monospace">$809,600</span></div>
+          <div style="height: 12px; border-radius: 6px; background: #E2E0D8"><div style="height: 12px; border-radius: 6px; background: #14171C; width: {{barNow}}"></div></div>
+          <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Wait at a flat price (today’s value)</span><span style="font-family: 'Geist Mono', monospace">{{vw}}</span></div>
+          <div style="height: 12px; border-radius: 6px; background: #E2E0D8"><div style="height: 12px; border-radius: 6px; background: {{waitBar}}; width: {{barWait}}"></div></div>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em">4 · Evidence summary (SonderMind, public record)</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A515C">Context for how evidence is recorded; it is not the subject of the bid. No overall eligibility label is given.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px">
+          <sc-for list="{{conds}}" as="c" hint-placeholder-count="10">
+            <div style="border-radius: 12px; padding: 10px 12px; background: {{c.bg}}; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 600">{{c.id}} · {{c.status}}</span>
+              <span style="font-size: 13px; color: #2B3038">{{c.name}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #4A515C">Open questions for counsel: C4 (announced round is an indicator only) and C6 (health-field question).</p>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #D6D3C9; padding-top: 24px">
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em">5 · Committee decision</h2>
+        <div role="group" aria-label="Record the decision" style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{choices}}" as="ch" hint-placeholder-count="3">
+            <button type="button" onClick="{{ch.pick}}" aria-pressed="{{ch.on}}" style="min-height: 48px; padding: 0 22px; border-radius: 999px; border: 2px solid #14171C; background: {{ch.bg}}; color: {{ch.fg}}; font-weight: 600; font-size: 15px">{{ch.label}}</button>
+          </sc-for>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #4A515C">{{decisionNote}}</p>
+      </section>
+
+      <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #5B6370">Federal only; no transaction costs; eligible-gain limit not binding; look-through 100%; future treatment assumed 100% exclusion. Statutory rules have not been reviewed by a tax professional. Not tax, legal or investment advice.</p>
+    </article>
+
+    <aside aria-label="Memo assumptions" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #12161D; border: 1px solid #1E242E; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 22px">
+        <div style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #9AA4B2">ASSUMPTIONS IN THIS MEMO</div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <label for="p" style="display: flex; justify-content: space-between; font-size: 14px; color: #9AA4B2">Chance a buyer is still there <span style="font-family: 'Geist Mono', monospace; color: #F2F4F7; font-size: 16px">{{p}}%</span></label>
+          <input id="p" type="range" min="5" max="100" step="5" value="{{p}}" onChange="{{setP}}">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <label for="r" style="display: flex; justify-content: space-between; font-size: 14px; color: #9AA4B2">Unsold stake worth (of today’s bid) <span style="font-family: 'Geist Mono', monospace; color: #F2F4F7; font-size: 16px">{{R}}%</span></label>
+          <input id="r" type="range" min="0" max="100" step="5" value="{{R}}" onChange="{{setR}}">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #9AA4B2">
+          <div style="display: flex; justify-content: space-between"><span>Discount rate</span><span style="font-family: 'Geist Mono', monospace; color: #F2F4F7">15%</span></div>
+          <div style="display: flex; justify-content: space-between"><span>Wait until</span><span style="font-family: 'Geist Mono', monospace; color: #F2F4F7">14 Dec 2026</span></div>
+        </div>
+      </div>
+      <div style="background: #12161D; border: 1px solid #1E242E; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #9AA4B2">EXPORT</div>
+        <button type="button" style="min-height: 48px; border-radius: 14px; border: 0; background: #D4FF3A; color: #0A0D12; font-weight: 700; font-size: 15px">Download PDF</button>
+        <button type="button" style="min-height: 48px; border-radius: 14px; border: 1px solid #2A323E; background: transparent; color: #F2F4F7; font-weight: 600; font-size: 15px">Copy as text</button>
+        <span style="font-size: 13px; color: #8691A0; line-height: 1.5">Every export carries the synthetic watermark and the unreviewed-rules notice.</span>
+      </div>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const p = s.p ?? 60, R = s.R ?? 50, dec = s.dec ?? null;
+    const P0 = 1e6, V0 = 809600, T = 17 / 365, disc = Math.pow(1.15, T), need = V0 * disc;
+    const money = x => (x < 0 ? '−$' : '$') + Math.round(Math.abs(x)).toLocaleString('en-US');
+    const pct = x => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(1) + '%';
+    const ps = Math.max(0, (need - (1 - p / 100) * R / 100 * P0) / (p / 100));
+    const chg = ps / P0 - 1;
+    const VW = (p / 100 * P0 + (1 - p / 100) * R / 100 * P0) / disc;
+    const mx = Math.max(V0, VW);
+    const I = '#E2E0D8', Wc = '#F6D9A0';
+    const conds = [['C1', 'Domestic C corp', I], ['C2', 'Original issuance', I], ['C3', 'Gross assets before', I], ['C4', 'Gross assets after', Wc], ['C5', 'Active business', I],
+      ['C6', 'Qualified trade', Wc], ['C7', 'Redemptions', I], ['C8', 'Pass-through rule', I], ['C9', 'Holding period', I], ['C10', 'Per-issuer limit', I]]
+      .map(([id, name, bg]) => ({ id, name, bg, status: bg === Wc ? 'concern' : 'insufficient' }));
+    const timeline = [
+      { date: '6 Dec 2021', title: 'Acquired (illustrative)', note: 'Pre-July 2025 stock. Date basis documented for this synthetic lot.', edge: '#14171C' },
+      { date: '27 Nov 2026', title: 'Bid received', note: 'Today. Selling now: no exclusion.', edge: '#14171C' },
+      { date: '7 Dec 2026', title: 'Statutory boundary', note: 'Held more than five years: 100% exclusion if every other condition holds.', edge: '#8BA600' },
+      { date: '14 Dec 2026', title: 'Operational buffer', note: 'A scheduling convention, not a rule of law. Earliest modelled wait date.', edge: '#B23A1C' },
+    ];
+    const choices = [['accept', 'Accept bid now'], ['defer', 'Defer past buffer'], ['decline', 'Decline']].map(([k, label]) => ({
+      label, on: dec === k ? 'true' : 'false', bg: dec === k ? '#14171C' : 'transparent', fg: dec === k ? '#D4FF3A' : '#14171C',
+      pick: () => this.setState({ dec: k }) }));
+    return {
+      p, R, pstar: money(ps), pstarNote: pct(chg) + ' vs. today at ' + p + '% buyer, ' + R + '% unsold',
+      vw: money(VW), barNow: (V0 / mx * 100).toFixed(1) + '%', barWait: (VW / mx * 100).toFixed(1) + '%', waitBar: VW >= V0 ? '#8BA600' : '#B23A1C',
+      econLine: chg <= 0
+        ? 'At a ' + p + '% chance the buyer is still there in 17 days and an unsold value of ' + R + '% of today’s bid, waiting breaks even at ' + money(ps) + ': it survives a price drop of up to ' + pct(-chg).replace('+', '') + '.'
+        : 'At a ' + p + '% chance the buyer is still there in 17 days and an unsold value of ' + R + '% of today’s bid, waiting breaks even only if the price rises to ' + money(ps) + ' (' + pct(chg) + ').',
+      timeline, conds, choices,
+      decisionNote: dec ? 'Recorded by the committee, not by ExitClock. The memo stores the decision with the assumptions above.' : 'Recorded by the committee, not by ExitClock. No option is preselected.',
+      setP: e => this.setState({ p: +e.target.value }), setR: e => this.setState({ R: +e.target.value }),
+    };
+  }
+}
+</script>
+</body>
+</html>

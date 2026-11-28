@@ -1,0 +1,22 @@
+{
+  "company": "",
+  "is_synthetic": false,
+  "sources": [{ "id": "s1", "title": "", "url": "", "accessed": "YYYY-MM-DD" }],
+  "financings": [
+    { "label": "Seed", "date": null, "announced_amount_usd": null, "source": "s1", "evidence": "fact-primary" }
+  ],
+  "conditions": {
+    "C1": { "status": "insufficient", "note": "", "source": null },
+    "C2": { "status": "insufficient", "note": "", "source": null },
+    "C3": { "status": "insufficient", "note": "", "source": null },
+    "C4": { "status": "insufficient", "note": "", "source": null },
+    "C5": { "status": "insufficient", "note": "", "source": null },
+    "C6": { "status": "insufficient", "note": "", "source": null },
+    "C7": { "status": "insufficient", "note": "", "source": null },
+    "C8": { "status": "insufficient", "note": "", "source": null },
+    "C9": { "status": "insufficient", "note": "", "source": null },
+    "C10": { "status": "insufficient", "note": "", "source": null }
+  },
+  "_allowed_status": ["insufficient", "potential-concern", "documented-disqualifier", "documented-indicator"],
+  "_rule": "Hand-entered from cited public sources only. Unknown = null. Never an overall eligibility label."
+}

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ExitClock lot comparison</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
+<style>
+body{margin:0;background:#0A0D12}
+a{color:#D4FF3A}a:hover{color:#ECFF9E}
+input[type=range]{width:100%;accent-color:#D4FF3A;height:28px;cursor:pointer}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #D4FF3A;outline-offset:3px}
+</style>
+</helmet>
+<div style="background: #0A0D12; color: #F2F4F7; font-family: 'Geist', system-ui, sans-serif; min-height: 100vh; box-sizing: border-box">
+
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 40px; border-bottom: 1px solid #1E242E">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="#2A323E" stroke-width="3"></circle><path d="M15 3 A12 12 0 0 1 27 15" fill="none" stroke="#D4FF3A" stroke-width="3" stroke-linecap="round"></path><path d="M15 9 V15 L19 18" fill="none" stroke="#F2F4F7" stroke-width="2" stroke-linecap="round"></path></svg>
+      <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em">ExitClock</span>
+    </div>
+    <nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 4px; background: #12161D; border: 1px solid #1E242E; border-radius: 999px; padding: 4px">
+      <a href="#" style="color: #9AA4B2; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px">Overview</a>
+      <a href="Evidence.dc.html" style="color: #9AA4B2; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px">Evidence</a>
+      <a href="Main.dc.html" style="color: #9AA4B2; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px">Workbench</a>
+      <a href="#" aria-current="page" style="color: #0A0D12; background: #D4FF3A; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600">Lots</a>
+      <a href="Memo.dc.html" style="color: #9AA4B2; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px">Exit memo</a>
+      <a href="#" style="color: #9AA4B2; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px">Method</a>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 8px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #FFB199; border: 1px dashed #5A3A30; border-radius: 999px; padding: 8px 14px">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: #FF7A59"></span>SYNTHETIC LOTS · RULES UNREVIEWED
+    </div>
+  </header>
+
+  <main style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 64px; display: flex; flex-direction: column; gap: 36px">
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <div style="font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #9AA4B2">ONE FUND · TWO LOTS · EACH BID $1,000,000 TODAY</div>
+      <sc-if value="{{ranked}}" hint-placeholder-val="{{ true }}">
+        <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 6.5vw, 88px); line-height: 0.95; letter-spacing: -0.035em">Sell <span style="color: {{winColor}}">{{winLot}}</span> first. <span style="color: #8691A0">It’s worth {{edge}} more.</span></h1>
+      </sc-if>
+      <sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}">
+        <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 6.5vw, 88px); line-height: 0.95; letter-spacing: -0.035em">Not ranked. <span style="color: #FF9C80">{{blockReason}}</span></h1>
+      </sc-if>
+      <p style="margin: 0; font-size: 19px; line-height: 1.5; color: #C4CBD4; max-width: 720px">There is no fixed order. Selling the tax-free lot now defers tax on the other; selling the taxable lot now keeps the exclusion for later growth. Which wins depends on where you think the company is headed.</p>
+    </section>
+
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+      <div style="background: #12161D; border: {{eBorder}}; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="width: 44px; height: 44px; border-radius: 12px; background: #D4FF3A; color: #0A0D12; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">E</span>
+            <div><div style="font-weight: 600; font-size: 17px">Sell lot E now, keep N</div><div style="font-size: 13px; color: #9AA4B2">E fully excludable · basis $300K</div></div>
+          </div>
+          <sc-if value="{{eWins}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.06em; padding: 6px 10px; border-radius: 999px; background: #D4FF3A; color: #0A0D12; font-weight: 600">HIGHER</span></sc-if>
+        </div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 48px; letter-spacing: -0.03em">{{sellE}}</div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #AEB6C2">
+          <div style="display: flex; justify-content: space-between"><span>Lot E today, tax-free</span><span style="font-family: 'Geist Mono', monospace; color: #F2F4F7">$1,000,000</span></div>
+          <div style="display: flex; justify-content: space-between"><span>Lot N later, after tax, today’s value</span><span style="font-family: 'Geist Mono', monospace; color: #F2F4F7">{{keepN}}</span></div>
+        </div>
+      </div>
+      <div style="background: #12161D; border: {{nBorder}}; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="width: 44px; height: 44px; border-radius: 12px; background: #FF7A59; color: #0A0D12; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">N</span>
+            <div><div style="font-weight: 600; font-size: 17px">Sell lot N now, keep E</div><div style="font-size: 13px; color: #9AA4B2">N not excludable · basis $400K</div></div>
+          </div>
+          <sc-if value="{{nWins}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.06em; padding: 6px 10px; border-radius: 999px; background: #FF7A59; color: #0A0D12; font-weight: 600">HIGHER</span></sc-if>
+        </div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 48px; letter-spacing: -0.03em">{{sellN}}</div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #AEB6C2">
+          <div style="display: flex; justify-content: space-between"><span>Lot N today, after tax</span><span style="font-family: 'Geist Mono', monospace; color: #F2F4F7">$857,200</span></div>
+          <div style="display: flex; justify-content: space-between"><span>Lot E later, tax-free, today’s value</span><span style="font-family: 'Geist Mono', monospace; color: #F2F4F7">{{keepE}}</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Flip point" style="background: #12161D; border: 1px solid #1E242E; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.02em">The order flips at <span style="color: #D4FF3A">{{flip}}</span></h2>
+        <span style="font-size: 14px; color: #9AA4B2">Advantage of selling E first, by the lot’s value at sale</span>
+      </div>
+      <svg viewBox="0 0 1000 300" width="100%" role="img" aria-label="{{chartLabel}}" style="display: block">
+        <rect x="0" y="0" width="{{leftW}}" height="300" fill="rgba(212,255,58,0.07)"></rect>
+        <rect x="{{leftW}}" y="0" width="{{rightW}}" height="300" fill="rgba(255,122,89,0.07)"></rect>
+        <line x1="0" y1="{{zeroY}}" x2="1000" y2="{{zeroY}}" stroke="#2A323E" stroke-width="2"></line>
+        <line x1="{{flipX}}" y1="0" x2="{{flipX}}" y2="300" stroke="#F2F4F7" stroke-width="1.5" stroke-dasharray="4 6"></line>
+        <path d="{{linePath}}" fill="none" stroke="#F2F4F7" stroke-width="4" stroke-linecap="round"></path>
+        <circle cx="{{curX}}" cy="{{curY}}" r="11" fill="{{curColor}}" stroke="#0A0D12" stroke-width="4"></circle>
+        <text x="16" y="30" fill="#D4FF3A" font-family="Geist Mono, monospace" font-size="15">SELL E FIRST</text>
+        <text x="984" y="30" fill="#FF9C80" font-family="Geist Mono, monospace" font-size="15" text-anchor="end">SELL N FIRST</text>
+        <text x="16" y="288" fill="#8691A0" font-family="Geist Mono, monospace" font-size="13">$0.5M</text>
+        <text x="984" y="288" fill="#8691A0" font-family="Geist Mono, monospace" font-size="13" text-anchor="end">$4M</text>
+      </svg>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <label for="vh" style="display: flex; justify-content: space-between; font-size: 14px; color: #9AA4B2">Value of each lot at the later sale <span style="font-family: 'Geist Mono', monospace; color: #F2F4F7; font-size: 16px">{{vhLabel}}</span></label>
+          <input id="vh" type="range" min="500000" max="4000000" step="50000" value="{{vh}}" onChange="{{setVH}}">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <label for="t" style="display: flex; justify-content: space-between; font-size: 14px; color: #9AA4B2">Years until the later sale <span style="font-family: 'Geist Mono', monospace; color: #F2F4F7; font-size: 16px">{{years}}</span></label>
+          <input id="t" type="range" min="1" max="7" step="1" value="{{years}}" onChange="{{setT}}">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <label for="r" style="display: flex; justify-content: space-between; font-size: 14px; color: #9AA4B2">Discount rate <span style="font-family: 'Geist Mono', monospace; color: #F2F4F7; font-size: 16px">{{rate}}%</span></label>
+          <input id="r" type="range" min="5" max="30" step="1" value="{{rate}}" onChange="{{setRate}}">
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+      <div style="flex: 1 1 380px; background: #12161D; border: 1px solid #1E242E; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #9AA4B2">CROSS-FUND GUARD</div>
+        <div role="group" aria-label="Who owns the lots" style="display: flex; flex-wrap: wrap; background: #0A0D12; border: 1px solid #1E242E; border-radius: 12px; padding: 4px; gap: 4px">
+          <sc-for list="{{owners}}" as="o" hint-placeholder-count="3">
+            <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex: 1 1 120px; min-height: 44px; border: 0; border-radius: 9px; background: {{o.bg}}; color: {{o.fg}}; font-weight: 600; font-size: 14px">{{o.label}}</button>
+          </sc-for>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #AEB6C2">Lots are ranked only when both sit in the same fund. Across funds, or when ownership is unknown, the choice is an allocation decision and both paths are shown unranked.</p>
+      </div>
+      <div style="flex: 1 1 380px; background: #D4FF3A; color: #0A0D12; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px">
+        <div style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.1em">PUT IT IN THE EXIT MEMO</div>
+        <div style="font-size: 18px; line-height: 1.45; font-weight: 500">“{{memoLine}}”</div>
+        <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #0A0D12; color: #D4FF3A; font-weight: 600">Copy memo line</button>
+      </div>
+    </section>
+
+    <footer style="font-size: 13px; color: #8691A0; line-height: 1.6; border-top: 1px solid #1E242E; padding-top: 20px">Synthetic case (PRD section 6.5). Both lots are later sold at the same value; federal only; eligible-gain limit not binding; the kept lot is assumed to stay qualified. Not tax, legal or investment advice.</footer>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const vh = s.vh ?? 1000000, T = s.t ?? 3, rate = s.rate ?? 15, own = s.own ?? 'same';
+    const P0 = 1e6, BN = 4e5, t = 0.238;
+    const d = Math.pow(1 + rate / 100, T);
+    const money = x => (x < 0 ? '−$' : '$') + Math.round(Math.abs(x)).toLocaleString('en-US');
+    const short = x => '$' + (x / 1e6).toFixed(x % 1e6 === 0 ? 0 : 2).replace(/0$/, '') + 'M';
+    const keepN = v => (v - t * Math.max(0, v - BN)) / d;
+    const sellEv = v => P0 + keepN(v), sellNv = v => (P0 - t * (P0 - BN)) + v / d;
+    const diff = v => sellEv(v) - sellNv(v);
+    const E = sellEv(vh), N = sellNv(vh), D = E - N;
+    const flip = BN + d * (P0 - BN);
+    const lo = 5e5, hi = 4e6, X = v => (v - lo) / (hi - lo) * 1000;
+    const m = Math.max(Math.abs(diff(lo)), Math.abs(diff(hi)), 1);
+    const Y = y => 150 - y / m * 120;
+    const pts = [lo, hi].map(v => X(v).toFixed(1) + ' ' + Y(diff(v)).toFixed(1));
+    const fx = Math.max(0, Math.min(1000, X(flip)));
+    const ranked = own === 'same', eWins = ranked && D > 0, nWins = ranked && D < 0;
+    const owners = [['same', 'Same fund'], ['diff', 'Different funds'], ['unknown', 'Unknown']].map(([k, label]) => ({
+      label, on: own === k ? 'true' : 'false', bg: own === k ? '#D4FF3A' : 'transparent', fg: own === k ? '#0A0D12' : '#C4CBD4',
+      pick: () => this.setState({ own: k }) }));
+    return {
+      vh, years: T, rate, vhLabel: money(vh),
+      sellE: money(E), sellN: money(N), keepN: money(keepN(vh)), keepE: money(vh / d),
+      ranked, blocked: !ranked, eWins, nWins,
+      blockReason: own === 'diff' ? 'The lots sit in different funds.' : 'Fund ownership is unknown.',
+      winLot: D >= 0 ? 'lot E' : 'lot N', winColor: D >= 0 ? '#D4FF3A' : '#FF7A59', edge: money(Math.abs(D)),
+      eBorder: eWins ? '2px solid #D4FF3A' : '1px solid #1E242E', nBorder: nWins ? '2px solid #FF7A59' : '1px solid #1E242E',
+      flip: money(flip), flipX: fx.toFixed(1), leftW: fx.toFixed(1), rightW: (1000 - fx).toFixed(1), zeroY: Y(0).toFixed(1),
+      linePath: 'M ' + pts[0] + ' L ' + pts[1],
+      curX: X(vh).toFixed(1), curY: Y(D).toFixed(1), curColor: D >= 0 ? '#D4FF3A' : '#FF7A59',
+      chartLabel: 'Selling E first is better below ' + money(flip) + ' and worse above it. At ' + money(vh) + ' the difference is ' + money(D) + '.',
+      owners,
+      memoLine: ranked
+        ? 'If each lot is worth ' + money(vh) + ' in ' + T + ' years, selling ' + (D >= 0 ? 'lot E' : 'lot N') + ' first is worth ' + money(Math.abs(D)) + ' more today; the order flips at ' + money(flip) + '. Synthetic; unreviewed.'
+        : 'Lots not ranked: ' + (own === 'diff' ? 'they sit in different funds, so this is an allocation decision.' : 'fund ownership is unknown.'),
+      setVH: e => this.setState({ vh: +e.target.value }), setT: e => this.setState({ t: +e.target.value }),
+      setRate: e => this.setState({ rate: +e.target.value }),
+    };
+  }
+}
+</script>
+</body>
+</html>
