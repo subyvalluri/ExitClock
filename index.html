@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ExitClock is an open-source research prototype using synthetic numbers and unreviewed rules.">
+  <title>ExitClock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/router.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="brand" aria-label="ExitClock">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <circle cx="15" cy="15" r="12" fill="none" stroke="#2A323E" stroke-width="3"></circle>
+          <path d="M15 3 A12 12 0 0 1 27 15" fill="none" stroke="#D4FF3A" stroke-width="3" stroke-linecap="round"></path>
+          <path d="M15 9 V15 L19 18" fill="none" stroke="#F2F4F7" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <span class="wordmark">ExitClock</span>
+      </div>
+
+      <nav class="pill-nav" aria-label="Sections">
+        <a class="nav-link" href="#workbench" data-route-link aria-current="page">Workbench</a>
+        <a class="nav-link" href="#evidence" data-route-link>Evidence</a>
+        <a class="nav-link" href="#lots" data-route-link>Lots</a>
+        <a class="nav-link" href="#exit-memo" data-route-link>Exit memo</a>
+        <a class="nav-link" href="#method" data-route-link>Method</a>
+      </nav>
+
+      <div class="synthetic-banner" role="note">
+        <span class="synthetic-dot" aria-hidden="true"></span>
+        <span>Synthetic numbers · Rules unreviewed</span>
+      </div>
+    </header>
+
+    <main class="site-main" id="main-content">
+      <section class="route-section" id="workbench" data-route="workbench" aria-label="Workbench"></section>
+      <section class="route-section" id="evidence" data-route="evidence" aria-label="Evidence" hidden></section>
+      <section class="route-section" id="lots" data-route="lots" aria-label="Lots" hidden></section>
+      <section class="route-section" id="exit-memo" data-route="exit-memo" aria-label="Exit memo" hidden></section>
+      <section class="route-section" id="method" data-route="method" aria-label="Method" hidden></section>
+
+      <footer class="site-footer">
+        Not tax, legal or investment advice. ExitClock compares alternatives under stated assumptions; it does not decide whether any stock is QSBS and does not recommend a sale, hold or price.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

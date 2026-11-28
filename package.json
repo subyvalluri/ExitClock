@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "test": "node tests/engine.test.js",
-    "oracle": "python3 tests/oracle.py",
-    "serve": "python3 -m http.server 8080"
+    "oracle": "python tests/oracle.py",
+    "serve": "python -m http.server 8080"
   }
 }
