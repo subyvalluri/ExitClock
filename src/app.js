@@ -1,3 +1,5 @@
+import { ex } from './compare-input.js';
+
 const engine = window.ExitClock;
 
 if (!engine || typeof engine.compare !== 'function') {
@@ -41,17 +43,13 @@ const sensitivityCells = [];
 let currentMemoLine = '';
 
 function buildInput({ p, R, months, rate, e0 }) {
-  return {
-    P0,
+  return ex({
     T: months / 12,
     r: rate / 100,
     p: p / 100,
     R: (R / 100) * P0,
-    PT: P0,
     e0,
-    eT: 1,
-    sale: { basis: 200000 },
-  };
+  });
 }
 
 function compare(input) {

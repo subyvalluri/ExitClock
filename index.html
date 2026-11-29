@@ -14,6 +14,7 @@
   <script type="module" src="./src/app.js"></script>
   <script type="module" src="./src/lots.js"></script>
   <script type="module" src="./src/evidence.js"></script>
+  <script type="module" src="./src/memo.js"></script>
 </head>
 <body>
   <div class="site-shell">
@@ -327,7 +328,145 @@
 
         <p class="workbench-note lots-note">Synthetic case (PRD section 6.5). Both lots are later sold at the same value; federal only; eligible-gain limit not binding; the kept lot is assumed to stay qualified.</p>
       </section>
-      <section class="route-section" id="exit-memo" data-route="exit-memo" aria-label="Exit memo" hidden></section>
+      <section class="route-section memo-screen" id="exit-memo" data-route="exit-memo" aria-label="Exit memo" hidden>
+        <div class="memo-layout">
+          <article class="memo-document" id="memo-document" aria-labelledby="memo-title">
+            <header class="memo-document-header">
+              <div class="memo-heading-group">
+                <p class="memo-kicker">EXIT MEMORANDUM · PREPARED 27 NOV 2026 · RULES 1.2.0</p>
+                <h1 class="memo-title" id="memo-title">Lot X: sell now, or wait <span id="memo-wait-days">17 days</span>?</h1>
+              </div>
+              <div class="memo-stamps" aria-label="Synthetic numbers, rules unreviewed">
+                <span class="memo-synthetic-stamp">SYNTHETIC</span>
+                <span class="memo-unreviewed-stamp">RULES UNREVIEWED</span>
+              </div>
+            </header>
+
+            <section class="memo-metrics" aria-label="Economics summary">
+              <article class="memo-metric memo-metric-sell">
+                <h2 class="memo-metric-label">SELL NOW NETS</h2>
+                <div class="memo-metric-value" id="memo-sell-now">—</div>
+                <p class="memo-metric-note">after federal tax</p>
+              </article>
+              <article class="memo-metric memo-metric-break-even">
+                <h2 class="memo-metric-label">BREAK-EVEN PRICE</h2>
+                <div class="memo-metric-value" id="memo-break-even">—</div>
+                <p class="memo-metric-note" id="memo-break-even-note">Loading comparison</p>
+              </article>
+              <article class="memo-metric memo-metric-certain">
+                <h2 class="memo-metric-label">IF A BUYER IS CERTAIN</h2>
+                <div class="memo-metric-value" id="memo-certain-change">—</div>
+                <p class="memo-metric-note" id="memo-certain-price">Certain buyer; zero unsold value</p>
+              </article>
+            </section>
+
+            <section class="memo-document-section" aria-labelledby="memo-request-title">
+              <h2 id="memo-request-title">1 · Decision requested</h2>
+              <p>Accept, decline or defer a hypothetical bid of $1,000,000 for Lot X ($200,000 basis). Lot X is synthetic and is not a SonderMind lot. ExitClock compares the alternatives; it does not recommend one.</p>
+            </section>
+
+            <section class="memo-document-section" aria-labelledby="memo-timeline-title">
+              <h2 id="memo-timeline-title">2 · Timeline</h2>
+              <ol class="memo-timeline">
+                <li class="memo-timeline-item" data-edge="ink">
+                  <time datetime="2021-12-06">6 Dec 2021</time>
+                  <h3>Acquired (illustrative)</h3>
+                  <p>Pre-July 2025 stock. Date basis documented for this synthetic lot.</p>
+                </li>
+                <li class="memo-timeline-item" data-edge="ink">
+                  <time datetime="2026-11-27">27 Nov 2026</time>
+                  <h3>Bid received</h3>
+                  <p>Selling now: no exclusion.</p>
+                </li>
+                <li class="memo-timeline-item" data-edge="lime">
+                  <time datetime="2026-12-07">7 Dec 2026</time>
+                  <h3>Statutory boundary</h3>
+                  <p>Held more than five years: 100% exclusion if every other condition holds.</p>
+                </li>
+                <li class="memo-timeline-item" data-edge="coral">
+                  <time datetime="2026-12-14">14 Dec 2026</time>
+                  <h3>Operational buffer</h3>
+                  <p>A scheduling convention, not a rule of law. Earliest modelled sale after the buffer.</p>
+                </li>
+              </ol>
+            </section>
+
+            <section class="memo-document-section" aria-labelledby="memo-economics-title">
+              <h2 id="memo-economics-title">3 · Economics</h2>
+              <p id="memo-economics-line">Loading comparison</p>
+              <dl class="memo-paper-assumptions" aria-label="Current economic assumptions">
+                <div><dt>Chance a buyer is still there</dt><dd id="memo-paper-buyer">60%</dd></div>
+                <div><dt>Unsold stake worth</dt><dd id="memo-paper-unsold">50% of today’s bid</dd></div>
+                <div><dt>Discount rate</dt><dd>15%</dd></div>
+                <div><dt>Modelled wait</dt><dd id="memo-paper-wait">17 days (T = 17 / 365)</dd></div>
+              </dl>
+              <div class="memo-bars" aria-label="Flat-price comparison">
+                <div class="memo-bar-row">
+                  <div class="memo-bar-label"><span>Sell now</span><span id="memo-flat-now">—</span></div>
+                  <div class="memo-bar-track" aria-hidden="true"><div class="memo-bar-fill memo-bar-fill-now" id="memo-bar-now"></div></div>
+                </div>
+                <div class="memo-bar-row">
+                  <div class="memo-bar-label"><span>Wait at a flat price (today’s value)</span><span id="memo-flat-wait">—</span></div>
+                  <div class="memo-bar-track" aria-hidden="true"><div class="memo-bar-fill" id="memo-bar-wait"></div></div>
+                </div>
+              </div>
+            </section>
+            <section class="memo-document-section" aria-labelledby="memo-evidence-title">
+              <h2 id="memo-evidence-title">4 · Evidence summary (SonderMind, public record)</h2>
+              <p class="memo-secondary-copy">Context for how evidence is recorded; it is not the subject of the bid. No overall eligibility label is given.</p>
+              <p class="memo-evidence-load-status" id="memo-evidence-status" role="status">Loading SonderMind evidence…</p>
+              <div class="memo-evidence-grid" id="memo-evidence-grid" hidden></div>
+              <p class="memo-evidence-counsel" id="memo-evidence-counsel" hidden>Open questions for counsel: C4 (announced round is an indicator only) and C6 (health-field question).</p>
+            </section>
+
+            <section class="memo-document-section memo-committee" aria-labelledby="memo-committee-title">
+              <h2 id="memo-committee-title">5 · Committee decision</h2>
+              <div class="memo-decision-buttons" role="group" aria-label="Record the committee decision">
+                <button class="memo-decision-button" type="button" data-memo-decision="accept" aria-pressed="false">Accept</button>
+                <button class="memo-decision-button" type="button" data-memo-decision="defer" aria-pressed="false">Defer</button>
+                <button class="memo-decision-button" type="button" data-memo-decision="decline" aria-pressed="false">Decline</button>
+              </div>
+              <p class="memo-committee-note" id="memo-committee-note">The committee records the decision, not ExitClock. No option is preselected.</p>
+            </section>
+
+            <footer class="memo-document-footer">
+              Synthetic numbers · Rules unreviewed. Federal only; no transaction costs; eligible-gain limit not binding; look-through 100%; future treatment assumed 100% exclusion. Statutory rules have not been reviewed by a tax professional. Not tax, legal or investment advice. ExitClock does not determine QSBS status or recommend a sale, hold or price.
+            </footer>
+          </article>
+
+          <aside class="memo-sidebar" aria-label="Memo assumptions and export">
+            <section class="memo-side-card" aria-labelledby="memo-assumptions-title">
+              <h2 class="memo-side-label" id="memo-assumptions-title">ASSUMPTIONS IN THIS MEMO</h2>
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="memo-buyer">Chance a buyer is still there</label>
+                  <output id="memo-buyer-output" for="memo-buyer">60%</output>
+                </div>
+                <input class="range-input" id="memo-buyer" type="range" min="5" max="100" step="5" value="60">
+              </div>
+              <div class="control-field">
+                <div class="control-label-row">
+                  <label for="memo-unsold">Unsold stake worth (of today’s bid)</label>
+                  <output id="memo-unsold-output" for="memo-unsold">50%</output>
+                </div>
+                <input class="range-input" id="memo-unsold" type="range" min="0" max="100" step="5" value="50">
+              </div>
+              <dl class="memo-side-facts">
+                <div><dt>Discount rate</dt><dd>15%</dd></div>
+                <div><dt>Bid received</dt><dd>27 Nov 2026</dd></div>
+                <div><dt>Earliest modelled sale</dt><dd>14 Dec 2026</dd></div>
+              </dl>
+            </section>
+            <section class="memo-side-card memo-export-card" aria-labelledby="memo-export-title">
+              <h2 class="memo-side-label" id="memo-export-title">EXPORT</h2>
+              <button class="memo-print-button" id="memo-print" type="button">Print / Save as PDF</button>
+              <button class="memo-copy-button" id="memo-copy" type="button">Copy as text</button>
+              <span class="memo-copy-status" id="memo-copy-status" role="status" aria-live="polite"></span>
+              <p>Every export carries the synthetic watermark and the unreviewed-rules notice.</p>
+            </section>
+          </aside>
+        </div>
+      </section>
       <section class="route-section" id="method" data-route="method" aria-label="Method" hidden></section>
 
       <footer class="site-footer">
