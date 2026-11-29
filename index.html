@@ -467,7 +467,484 @@
           </aside>
         </div>
       </section>
-      <section class="route-section" id="method" data-route="method" aria-label="Method" hidden></section>
+      <section class="route-section method-screen" id="method" data-route="method" aria-label="Method" hidden>
+        <section class="method-hero" aria-labelledby="method-title">
+          <p class="eyebrow">METHOD · SPECIFICATION v1.2 · STATIC REFERENCE</p>
+          <h1 class="method-title" id="method-title">How the numbers are made, <span>and where they stop.</span></h1>
+          <p class="method-intro">This page restates the method from the product requirements document: the scope, the decision model and its formulas, the ten statutory conditions, the assumptions and parameters, the legal guardrails, and the golden tests that pin the engine down. Every example is synthetic.</p>
+          <p class="method-notice" role="note"><strong>Rules unreviewed by a tax professional.</strong> The statutory rules specification is built from the statute and law-firm commentary. No independent qualified tax professional has reviewed it. Until one has, the prototype shows evidence and open questions only, and no company-specific conclusion stronger than “documented disqualifying condition, pending review”.</p>
+        </section>
+
+        <section class="method-section" aria-labelledby="method-scope-title">
+          <div class="method-section-header">
+            <h2 id="method-scope-title">Scope and non-goals</h2>
+            <p>The question ExitClock asks: given a liquidity opportunity today, what are the after-tax consequences of selling now versus waiting? Version 0 answers it with probability-weighted scenario analysis, using inputs the user supplies.</p>
+          </div>
+          <div class="method-card-grid">
+            <article class="method-card">
+              <h3 class="method-card-title">What is built</h3>
+              <ol class="method-list">
+                <li><strong>Cost-of-waiting calculator.</strong> Sell now versus wait, with fund proceeds, distributable cash and hypothetical LP value kept apart.</li>
+                <li><strong>Break-even analysis.</strong> The break-even price P∗ and the maximum tolerable decline d∗, with every edge-case output defined below.</li>
+                <li><strong>Sensitivity analysis.</strong> Tables for the discount rate, and for the buyer probability and unsold value, using conditional price scenarios.</li>
+                <li><strong>Alternative-lot comparison.</strong> Two lots in one fund, with the point at which the ranking flips.</li>
+                <li><strong>Company histories.</strong> Public financings with a per-condition evidence status. Unknown stays unknown.</li>
+                <li><strong>One sample exit memo.</strong> Synthetic economics beside a public evidence table, and this method page.</li>
+              </ol>
+            </article>
+            <article class="method-card">
+              <h3 class="method-card-title">What ExitClock is not</h3>
+              <ul class="method-list">
+                <li>Not a recommendation engine or an investment adviser. It never recommends a sale, a hold or a price.</li>
+                <li>Not a determination that any stock is or is not QSBS.</li>
+                <li>Not a replacement for tax counsel, the exit committee or an allocation policy.</li>
+                <li>Not an automated cross-fund allocation tool. Lots in different funds, or in an unknown fund, are never ranked.</li>
+                <li>Not an estimate of any company’s future value. Future price scenarios are user inputs.</li>
+                <li>Not a source of portfolio facts. Synthetic inputs carry a visible synthetic tag in the interface and in exports.</li>
+              </ul>
+            </article>
+          </div>
+          <article class="method-card">
+            <h3 class="method-card-title">Excluded from version 0</h3>
+            <ul class="method-list method-list-columns">
+              <li>Any confidential firm record, LP data, side letter, or claim about any firm’s internal systems.</li>
+              <li>Per-LP caps, LP admission dates, state tax beyond a rate input, § 1045 rollover execution, and AMT beyond the parameter table.</li>
+              <li>Live market data, company performance models and fund-level liquidity planning.</li>
+              <li>Any “eligible” conclusion, any ranking across funds, and any recommendation.</li>
+              <li>Automated evidence extraction, database infrastructure and enterprise integrations.</li>
+            </ul>
+          </article>
+        </section>
+        <section class="method-section" aria-labelledby="method-model-title">
+          <div class="method-section-header">
+            <h2 id="method-model-title">The decision model</h2>
+            <p>Deterministic arithmetic (tax, discounting, break-even algebra) is kept apart from uncertain assumptions (future price, probability of a bid, discount rate, residual value). Every example here is synthetic.</p>
+          </div>
+          <article class="method-card">
+            <h3 class="method-card-title">Alternatives compared</h3>
+            <ol class="method-list">
+              <li><strong>Sell now</strong> at the current offer.</li>
+              <li><strong>Delayed sale</strong> at a future date, such as after a QSBS milestone, at an uncertain price, if a buyer exists.</li>
+              <li><strong>Partial sale</strong> now, remainder later.</li>
+              <li><strong>Sell an alternative lot</strong> of the same company within the same fund.</li>
+              <li><strong>Retain</strong> with no planned sale; the value is held as a residual.</li>
+            </ol>
+            <p class="method-card-copy">Version 0 weights user-entered price scenarios by a user-entered probability that a buyer exists, adds a residual value for the no-buyer case, and discounts at one user-chosen rate. It does not model risk aversion, correlations across holdings or fund-level portfolio effects, and it does not optimise.</p>
+          </article>
+
+          <div class="method-table-block">
+            <h3 class="method-block-title" id="method-notation-title">Notation</h3>
+            <div class="method-scroll" tabindex="0" role="region" aria-labelledby="method-notation-title">
+              <table class="method-table method-table-notation">
+                <thead>
+                  <tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Type</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">P₀</th><td>Current offer for the lot (gross)</td><td>Input; synthetic in version 0</td></tr>
+                  <tr><th scope="row">B</th><td>Adjusted cost basis of the lot</td><td>Synthetic in version 0</td></tr>
+                  <tr><th scope="row">c, F</th><td>Proportional transaction cost; fixed cost</td><td>Assumption</td></tr>
+                  <tr><th scope="row">e₀, e_T</th><td>Exclusion fraction now and at date T (0, 0.5, 0.75 or 1), from the rules engine</td><td>Deterministic given evidence; uncertain if evidence is weak</td></tr>
+                  <tr><th scope="row">ρ_lt, ρ_28, ρ_n, s</th><td>Long-term rate (20%); section 1202 gain rate (28%); NIIT (3.8%); state rate</td><td>Parameter or assumption (maximum rates)</td></tr>
+                  <tr><th scope="row">K</th><td>Remaining eligible-gain limit under § 1202(b) for this LP and issuer in the tax year</td><td>Unknown in version 0; optional; binding-cap results unreviewed</td></tr>
+                  <tr><th scope="row">E, κ, ω</th><td>Fund expenses or reserves withheld; deal carry rate on gain; the LP’s share of the lot</td><td>Assumption (defaults E = 0, κ = 0, ω = 100%)</td></tr>
+                  <tr><th scope="row">T</th><td>Years until the delayed sale</td><td>Input</td></tr>
+                  <tr><th scope="row">r</th><td>Annual discount rate (the fund’s opportunity cost or hurdle)</td><td>Assumption</td></tr>
+                  <tr><th scope="row">p</th><td>Probability a comparable buyer exists at T</td><td>Assumption</td></tr>
+                  <tr><th scope="row">P_T</th><td>Price at T, entered as scenarios or a distribution</td><td>Assumption</td></tr>
+                  <tr><th scope="row">R</th><td>After-tax value at T of the retained position if no buyer appears</td><td>Assumption; never zero by default</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <article class="method-card">
+            <h3 class="method-card-title">Formulas (PRD section 6.3)</h3>
+            <p class="method-card-copy">Three values are kept apart. Fund-level transaction proceeds and distributable fund cash are pre-tax amounts the fund actually handles. LP-level after-tax value is a <em>hypothetical</em> figure for an assumed individual LP. Tax is computed on the gain allocated to the LP, which is taxable whether or not cash is distributed, and is never deducted from fund cash.</p>
+            <pre class="method-formulas" tabindex="0" aria-label="Formulas. Scroll horizontally for long lines.">Fund transaction proceeds      N(P)   = P·(1 − c) − F
+Fund gain                      G_f    = max(0, N − B)
+Distributable fund cash        D(P)   = N − E − κ·G_f
+LP cash                        C_LP   = ω·D
+LP allocated gain              G      = ω·(1 − κ)·G_f
+Eligible gain (§ 1202(b))      G_e    = min(G, K) if e &gt; 0; 0 if e = 0
+Excluded gain (§ 1202(a))      X      = e·G_e
+                               (percentage applied AFTER the limit)
+Section 1202 gain (§ 1(h)(7))  G_28   = (1 − e)·G_e if 0 &lt; e &lt; 1; else 0
+Gain outside § 1202            G_lt   = G − X − G_28
+                               (includes any gain above K)
+Federal tax                    Tax    = ρ_lt·G_lt + ρ_28·G_28 + ρ_n·(G − X)
+State tax                      S      = s·G (non-conforming)
+                                        or s·(G − X) (conforming)
+LP after-tax value             A(P,e) = C_LP − Tax − S
+
+Sell now                       V₀     = A(P₀, e₀)
+Wait                           V_W    = [ p·Σ_i q_i·A(P_T,i, e_T) + (1 − p)·R ]
+                                        / (1 + r)^T
+                               (P_T,i and q_i are conditional on a buyer
+                                existing; Σ q_i = 1)
+Cost of waiting                CoW    = V₀ − V_W
+                               (&gt; 0: waiting gives up value)
+
+Break-even price               P∗ solves
+                               p·A(P∗, e_T) + (1 − p)·R = V₀·(1 + r)^T
+  closed form only if e_T = 1, K not binding, F = E = κ = s = 0, ω = 1:
+                               P∗ = [ V₀·(1 + r)^T − (1 − p)·R ]
+                                    / [ p·(1 − c) ]
+  otherwise: bisection on P ≥ 0 (A is strictly increasing in P)
+Max tolerable decline          d∗ = 1 − P∗/P₀
+                               (negative: the price must rise)</pre>
+            <p class="method-card-copy"><strong>Why the limit comes first.</strong> § 1202(b) limits the <em>eligible gain</em> taken into account for an issuer. The § 1202(a) percentage then applies to that limited amount, so X = e × min(G, K). The non-excluded part of eligible gain is “section 1202 gain”, taxed at up to 28% (26 U.S.C. § 1(h)(4), (h)(7)). Gain above the limit is ordinary long-term gain. With K unlimited this agrees with the simpler form, so the unlimited-K worked examples are unchanged.</p>
+          </article>
+          <div class="method-card-grid">
+            <article class="method-card">
+              <h3 class="method-card-title">Future prices are conditional</h3>
+              <p class="method-card-copy">Every P_T scenario describes the price <em>if a buyer is available</em> at T. The no-buyer state is represented only by R. Users enter the two separately.</p>
+            </article>
+            <article class="method-card">
+              <h3 class="method-card-title">Uncertain treatment</h3>
+              <p class="method-card-copy">Whether a lot qualifies may be unknown today and at T. The user may enter treatment branches, for example e = 1 with probability 0.5 and e = 0 with probability 0.5, separately for today (e₀) and for T (e_T). V₀ and the future value A(P) become probability-weighted sums over branches. Branch probabilities must sum to 1 and are always shown as user assumptions. Unknown eligibility still shows labelled endpoints, never a single number.</p>
+            </article>
+            <article class="method-card">
+              <h3 class="method-card-title">Binding limits are deferred</h3>
+              <p class="method-card-copy">K is a per-LP, per-issuer, per-year amount that depends on prior exclusions and on 10× the basis of stock disposed that year. Version 0 accepts K only in the hypothetical LP view, marks any result where G &gt; K as “cap binding: unreviewed”, and keeps such results out of headline break-even figures until a tax professional has reviewed the calculation.</p>
+            </article>
+            <article class="method-card">
+              <h3 class="method-card-title">Partial sales</h3>
+              <p class="method-card-copy">The linear form V(f) = f·V₀ + (1 − f)·V_W holds only when every cost is proportional (F = 0), K does not bind in either leg, and the rates are flat. Version 0 does not rely on it. Each fraction f in {0, 25%, 50%, 75%, 100%}, plus any user value, is evaluated independently, with basis, proceeds, fixed costs and the eligible-gain limit computed per leg. A minimum cash need L marks fractions whose cash now is below L as infeasible. The linear form is kept only as a regression check for the proportional case.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="method-section" aria-labelledby="method-edge-title">
+          <div class="method-section-header">
+            <h2 id="method-edge-title">Edge cases: required outputs</h2>
+            <p>Each condition below has one defined output. The engine never extrapolates and never picks a side when evidence is missing.</p>
+          </div>
+          <div class="method-scroll" tabindex="0" role="region" aria-labelledby="method-edge-title">
+            <table class="method-table method-table-edge">
+              <thead>
+                <tr><th scope="col">Condition</th><th scope="col">Required output</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">p = 0</th><td>V_W = R / (1 + r)^T. Break-even “not applicable: no buyer assumed”. Show V₀ against discounted R.</td></tr>
+                <tr><th scope="row">(1 − p)·R ≥ V₀·(1 + r)^T</th><td>“Waiting is at least as good at any non-negative future price (driven by R)”. P∗ shown as $0, d∗ as 100%. No negative prices are reported.</td></tr>
+                <tr><th scope="row">Break-even beyond the search range</th><td>“Break-even exists but exceeds the configured maximum price”. A solution always exists for p &gt; 0, because after-tax value rises without limit in price. Never extrapolate.</td></tr>
+                <tr><th scope="row">P∗ below basis (loss region)</th><td>Report P∗ with the flag “value of capital loss not modelled”.</td></tr>
+                <tr><th scope="row">Eligibility unknown (any condition at insufficient evidence)</th><td>Run and show both e_T = 0 and the statutory e_T side by side, labelled. Never pick one.</td></tr>
+                <tr><th scope="row">Eligible-gain limit binds</th><td>Compute; label “cap binding: unreviewed”; exclude from the headline.</td></tr>
+                <tr><th scope="row">Minimum cash L above full-sale distributable fund cash</th><td>“Infeasible: shortfall $X”. No partial-sale ranking.</td></tr>
+                <tr><th scope="row">T = 0</th><td>Computed without discounting. Not assumed identical: future price, costs or QSBS treatment may differ from today.</td></tr>
+                <tr><th scope="row">G ≤ 0</th><td>No tax; the exclusion has no value; label “no gain”.</td></tr>
+                <tr><th scope="row">Invalid inputs: p outside [0, 1], r ≤ −100%, R missing or negative, scenario probabilities not summing to 1</th><td>Block the calculation and list the errors. R is never defaulted to zero.</td></tr>
+                <tr><th scope="row">e_T &lt; e₀ (eligibility lost by T)</th><td>Allowed; computed normally; flagged.</td></tr>
+                <tr><th scope="row">Lots in different funds, or fund ownership unknown</th><td>Shown separately; never ranked (an allocation decision, or ownership unproven).</td></tr>
+                <tr><th scope="row">Liquidity need L</th><td>Tested against distributable fund cash (proceeds less expenses and carry), not LP cash or LP value.</td></tr>
+                <tr><th scope="row">QSBS treatment uncertain</th><td>The user assigns probabilities to treatment branches for today and for T (for example 100% against 0%); values are probability-weighted and flagged.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="method-section" aria-labelledby="method-conditions-title">
+          <div class="method-section-header">
+            <h2 id="method-conditions-title">The ten conditions, C1 to C10</h2>
+            <p>Each condition is evaluated separately and carries exactly one evidence status. Lack of evidence is never a pass, and there is no “eligible” output in version 0.</p>
+          </div>
+
+          <div class="method-table-block">
+            <h3 class="method-block-title" id="method-status-title">Evidence statuses</h3>
+            <div class="method-scroll" tabindex="0" role="region" aria-labelledby="method-status-title">
+              <table class="method-table method-table-status">
+                <thead>
+                  <tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">Display rule</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Documented indicator</th><td>A cited fact supports the condition being met</td><td>May be shown with its source</td></tr>
+                  <tr><th scope="row">Documented disqualifier</th><td>A cited fact, combined with the statute, indicates the condition is not met</td><td>Shown as “disqualifying condition (pending review)”</td></tr>
+                  <tr><th scope="row">Potential concern</th><td>A cited fact raises a question the rule cannot resolve</td><td>Shown with the question for counsel</td></tr>
+                  <tr><th scope="row">Insufficient evidence</th><td>No cited fact either way</td><td>Default for every condition</td></tr>
+                  <tr><th scope="row">Expert-verified</th><td>A named qualified professional has reviewed this condition for this lot</td><td>Only status that can unlock a summary conclusion (version 1 and later)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="method-table-block">
+            <h3 class="method-block-title" id="method-c-title">Conditions</h3>
+            <div class="method-scroll" tabindex="0" role="region" aria-labelledby="method-c-title">
+              <table class="method-table method-table-conditions">
+                <thead>
+                  <tr><th scope="col">ID</th><th scope="col">Condition</th><th scope="col">Statute</th><th scope="col">What public data can and cannot show</th><th scope="col">Review status</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">C1</th>
+                    <td>Domestic C-corporation at issuance and during substantially all of the holding period</td>
+                    <td>§ 1202(c)(1), (c)(2), (d)(1)</td>
+                    <td>State of incorporation may be public; tax classification is not. A foreign headquarters is a concern, not a disqualifier.</td>
+                    <td><span class="method-review-label">Rules unreviewed by a tax professional</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">C2</th>
+                    <td>Original issuance to the taxpayer (here, the fund) for money, property or services, directly or via an underwriter. Secondary purchases do not qualify, except transfers under (f) and (h).</td>
+                    <td>§ 1202(c)(1)(B)</td>
+                    <td>Press may say “primary round”. Whether the fund bought primary shares is generally not public.</td>
+                    <td><span class="method-review-label">Rules unreviewed by a tax professional</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">C3</th>
+                    <td>Gross assets did not exceed the limit at all times before issuance</td>
+                    <td>§ 1202(d)(1)(A)</td>
+                    <td>Cumulative raises are a weak proxy only (cash is spent; basis is not value).</td>
+                    <td><span class="method-review-label">Rules unreviewed by a tax professional</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">C4</th>
+                    <td>Gross assets do not exceed the limit immediately after issuance, counting amounts received</td>
+                    <td>§ 1202(d)(1)(B)</td>
+                    <td>If primary proceeds of a single closing alone exceed the limit, that is a documented disqualifier for that closing. Announced totals are indicators only.</td>
+                    <td><span class="method-review-label">Rules unreviewed by a tax professional</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">C5</th>
+                    <td>Active business: at least 80% of assets by value used in qualified trades for substantially all of the holding period</td>
+                    <td>§ 1202(c)(2), (e)(1)</td>
+                    <td>Not observable publicly. Always insufficient evidence in version 0.</td>
+                    <td><span class="method-review-label">Rules unreviewed by a tax professional</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">C6</th>
+                    <td>Qualified trade or business: not in excluded fields (health, law, engineering, architecture, accounting, actuarial, performing arts, consulting, athletics, financial services, brokerage, banking, insurance, financing, leasing, investing, farming, extraction, hotels, restaurants)</td>
+                    <td>§ 1202(e)(3)</td>
+                    <td>Company descriptions can raise a concern. Never a computed disqualifier.</td>
+                    <td><span class="method-review-label">Rules unreviewed by a tax professional</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">C7</th>
+                    <td>No disqualifying redemptions: from the taxpayer or related persons in the 4-year window starting 2 years before issuance; or more than 5% of aggregate stock value in the 2-year window starting 1 year before issuance (de minimis rules in regulations)</td>
+                    <td>§ 1202(c)(3); Reg. § 1.1202-2</td>
+                    <td>Not observable publicly. Always insufficient evidence in version 0.</td>
+                    <td><span class="method-review-label">Rules unreviewed by a tax professional</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">C8</th>
+                    <td>Pass-through: the fund held the stock for the required period; the partner held the fund interest when the fund acquired the stock and at all times after; exclusion limited to the partner’s interest at acquisition</td>
+                    <td>§ 1202(g)(2)-(3)</td>
+                    <td>Requires LP admission dates. Out of version 0 scope; shown as a requirement.</td>
+                    <td><span class="method-review-label">Rules unreviewed by a tax professional</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">C9</th>
+                    <td>Holding period met at the sale date</td>
+                    <td>§ 1202(a); § 1223</td>
+                    <td>Computed from an acquisition date that is itself evidence-rated.</td>
+                    <td><span class="method-review-label">Rules unreviewed by a tax professional</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">C10</th>
+                    <td>Per-issuer cap: the greater of the dollar limit ($10M pre; $15M post, indexed after 2026) or 10× the aggregate adjusted basis of the issuer’s stock sold that year, per taxpayer, reduced by prior exclusions</td>
+                    <td>§ 1202(b)</td>
+                    <td>A per-LP limit. Prior-year eligible gain from the same issuer reduces the dollar limit. For the $15M limit, prior gain on that issuer’s stock of any acquisition date counts (§ 1202(b)(4)(B)). The limit is zero after it has been exceeded. The helper computes K from prior gain and basis sold; unreviewed.</td>
+                    <td><span class="method-review-label">Rules unreviewed by a tax professional</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section class="method-section" aria-labelledby="method-params-title">
+          <div class="method-section-header">
+            <h2 id="method-params-title">Assumptions and parameters</h2>
+            <p>Two different dates select the rules. The <strong>issuance date</strong> of the stock selects the gross-assets limit. The <strong>acquisition date</strong>, with any tacked holding period, selects the exclusion schedule and the per-issuer limit. For a primary purchase the two are normally the same day. They diverge for converted stock (§ 1202(f)) and transferred stock (§ 1202(h)).</p>
+          </div>
+          <p class="method-card-copy method-lead">Commentary is not uniform on this point. Some sources describe all the amendments as applying to stock <em>issued</em> after July 4, 2025; others describe the tiers and the $15M limit as applying to stock <em>acquired</em> after that date. The configuration keys each rule to its own date field, and the engine flags any lot whose two dates fall on opposite sides of July 4, 2025 as “regime: needs review”.</p>
+
+          <div class="method-table-block">
+            <h3 class="method-block-title" id="method-param-table-title">Parameters (versioned configuration)</h3>
+            <div class="method-scroll" tabindex="0" role="region" aria-labelledby="method-param-table-title">
+              <table class="method-table method-table-params">
+                <thead>
+                  <tr><th scope="col">Rule</th><th scope="col">Keyed to</th><th scope="col">On or before Jul 4, 2025</th><th scope="col">After Jul 4, 2025</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Gross-assets limit (C3, C4)</th><td>Issuance date</td><td>$50,000,000 (pass if not exceeded)</td><td>$75,000,000 (pass if not exceeded); indexed for stock issued in calendar years after 2026</td></tr>
+                  <tr><th scope="row">Exclusion schedule (C9)</th><td>Acquisition date, including tacked periods</td><td>100% if held more than 5 years (stock acquired after Sept 27, 2010); 0% otherwise</td><td>50% at 3 years or more; 75% at 4 years or more; 100% at 5 years or more</td></tr>
+                  <tr><th scope="row">Eligible-gain limit K (C10)</th><td>Acquisition date</td><td>Greater of $10M (less prior exclusions) or 10× basis of stock disposed in the year</td><td>Greater of $15M (less prior exclusions; indexed for taxable years after 2026) or 10× basis</td></tr>
+                  <tr><th scope="row">Rate on gain not covered by § 1202</th><td>Sale date</td><td>20% + 3.8% NIIT</td><td>20% + 3.8% NIIT</td></tr>
+                  <tr><th scope="row">Rate on non-excluded part of eligible gain (“section 1202 gain”)</th><td>Sale date</td><td>Not applicable for 100% stock</td><td>Up to 28% (§ 1(h)(4), (h)(7)) + 3.8% NIIT</td></tr>
+                  <tr><th scope="row">AMT preference</th><td>Acquisition date</td><td>None for 100% stock; 7% preference for pre-2010 partial exclusions</td><td>None on 50% and 75% exclusions</td></tr>
+                  <tr><th scope="row">State</th><td>Sale date; state of residence</td><td>Out of scope for the prototype; a rate input. Non-conforming states include CA, PA, MS and AL; IL, OR, ME and VT decoupled in 2026; NJ conforms from 2026</td><td>Same</td></tr>
+                  <tr><th scope="row">§ 1045 rollover</th><td>Not applicable</td><td>Out of scope; shown as an option (held more than 6 months; reinvest within 60 days)</td><td>Same</td></tr>
+                  <tr><th scope="row">Conversion of pre-amendment QSBS</th><td>Original acquisition</td><td>Converted stock keeps the old regime. Commentators say pre-amendment QSBS cannot be converted into post-amendment QSBS</td><td>Not applicable</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="method-table-note">Rates are maximum federal rates and are assumptions per LP. Individual LPs may be in lower brackets or not subject to NIIT.</p>
+          </div>
+          <div class="method-table-block">
+            <h3 class="method-block-title" id="method-dates-title">Dates and the holding period</h3>
+            <div class="method-scroll" tabindex="0" role="region" aria-labelledby="method-dates-title">
+              <table class="method-table method-table-dates">
+                <thead>
+                  <tr><th scope="col">Date</th><th scope="col">Definition</th><th scope="col">Source in version 0</th><th scope="col">Used for</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Announcement date</th><td>Public press date of a financing</td><td>Press release</td><td>Indicator only; never a clock input without a label</td></tr>
+                  <tr><th scope="row">Closing date</th><td>Date a closing of the round completes; a round may have several</td><td>Rarely public</td><td>Bounds the issuance date</td></tr>
+                  <tr><th scope="row">Issuance date</th><td>Date the corporation issues the stock</td><td>Not public</td><td>Gross-assets test timing</td></tr>
+                  <tr><th scope="row">Acquisition date</th><td>Date the fund acquires the stock (normally the issuance date for primary purchases)</td><td>Not public</td><td>Holding-period start</td></tr>
+                  <tr><th scope="row">LP admission date</th><td>Date the LP became a partner of the fund</td><td>Not public</td><td>§ 1202(g) partner requirement</td></tr>
+                  <tr><th scope="row">Tacked periods</th><td>Conversion of QSBS into other stock (§ 1202(f)); gift, death or partnership distribution to a partner (§ 1202(h)); § 1045 rollover</td><td>Not public</td><td>Extend the holding period</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="method-card-grid">
+            <article class="method-card">
+              <h3 class="method-card-title">Holding-period convention</h3>
+              <p class="method-card-copy">To be confirmed by counsel. Federal practice generally excludes the acquisition date and includes the disposition date when counting holding periods. The engine computes two dates per milestone and labels them differently.</p>
+              <ul class="method-list">
+                <li><strong>Statutory boundary (needs review).</strong> Pre-regime, the first day on which the stock has been held more than five years. Post-regime, the first day on which it has been held at least three, four or five years.</li>
+                <li><strong>Operational buffer (convention, not law).</strong> A user-set number of days after the statutory boundary (default 7) for scheduling sales, because acquisition dates are uncertain.</li>
+              </ul>
+            </article>
+            <article class="method-card">
+              <h3 class="method-card-title">Instrument rules</h3>
+              <ul class="method-list">
+                <li><strong>Convertible notes.</strong> The holding period generally starts on conversion to stock.</li>
+                <li><strong>SAFEs.</strong> If a SAFE is stock for federal tax purposes, the period may start at purchase; if not, at conversion. Commentators describe this as unresolved, so the engine shows both dates and marks the earlier one “contested”.</li>
+                <li><strong>Options and warrants.</strong> From exercise.</li>
+                <li><strong>Preferred converted into common of the same corporation.</strong> Tacks under § 1202(f).</li>
+              </ul>
+            </article>
+            <article class="method-card">
+              <h3 class="method-card-title">Determinism</h3>
+              <ul class="method-list">
+                <li>All calculations are deterministic functions of validated evidence, the configuration version and the scenario inputs. The same inputs give the same outputs.</li>
+                <li>Field classification is an issue for counsel, never a computed result.</li>
+                <li>Every rule change needs a configuration version bump, a changelog entry and a passing golden-test run.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="method-section" aria-labelledby="method-guardrails-title">
+          <div class="method-section-header">
+            <h2 id="method-guardrails-title">Legal and compliance guardrails</h2>
+            <p>The controls below are written into the specification as restrictions, not only as disclaimers.</p>
+          </div>
+
+          <div class="method-table-block">
+            <h3 class="method-block-title" id="method-risks-title">Risks and controls</h3>
+            <div class="method-scroll" tabindex="0" role="region" aria-labelledby="method-risks-title">
+              <table class="method-table method-table-risks">
+                <thead>
+                  <tr><th scope="col">Risk</th><th scope="col">Control</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Unauthorized practice of law or tax advice</th><td>No conclusions on eligibility; evidence and questions only; “not advice” in every export.</td></tr>
+                  <tr><th scope="row">Investment advice</th><td>Compares alternatives; never recommends; no buy-side screens or tax-attractiveness rankings.</td></tr>
+                  <tr><th scope="row">Fiduciary duties and cross-fund conflicts</th><td>Within-fund comparisons only; cross-fund cases are flagged for the allocation policy and committee; no automated allocation.</td></tr>
+                  <tr><th scope="row">Confidentiality and data security</th><td>Public data only in this prototype; no confidential records are loaded.</td></tr>
+                  <tr><th scope="row">Named-company reputational risk</th><td>Statuses describe a fund’s lot from public facts, not a company’s compliance; neutral wording; no “ineligible” label for companies.</td></tr>
+                  <tr><th scope="row">Misleading eligibility claims</th><td>No eligibility summaries; nothing in the prototype suitable for LP marketing.</td></tr>
+                  <tr><th scope="row">Model-generated errors</th><td>Models only propose; humans validate; deterministic rules decide; all model calls are logged.</td></tr>
+                  <tr><th scope="row">Human expert review</th><td>Reviewer sign-off is recorded per rules version; absent sign-off, the banner and restricted statuses apply.</td></tr>
+                  <tr><th scope="row">Auditability</th><td>Replayable outputs; append-only log.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <article class="method-card">
+            <h3 class="method-card-title">Technical restrictions</h3>
+            <ol class="method-list">
+              <li><strong>Closed vocabulary.</strong> The renderer accepts status values only from the five-value list. Free text from models cannot reach a status field.</li>
+              <li><strong>Evidence gate.</strong> A status other than “insufficient evidence” fails the build unless it cites at least one validated evidence row.</li>
+              <li><strong>No summary label.</strong> Version 0 has no code path that renders an overall eligibility conclusion. In a later version, a summary renders only if every condition is “expert-verified”.</li>
+              <li><strong>Review gate.</strong> If the rules configuration has no reviewer recorded, the unreviewed banner appears on every page and export, and any “documented disqualifier” display is downgraded to “documented disqualifying condition (pending review)”.</li>
+              <li><strong>Synthetic propagation.</strong> Any output derived from a synthetic input carries the synthetic tag; the export fails if a tag is missing.</li>
+              <li><strong>Cross-fund block.</strong> The comparison component refuses to rank alternatives whose lots belong to different funds.</li>
+              <li><strong>Model isolation.</strong> The rules and scenario layers have no network access to model APIs at build time, and the dependency check fails if they import the model adapter.</li>
+            </ol>
+            <p class="method-card-copy">These are specified restrictions. Items that refer to model extraction apply only if extraction is built, which is outside this prototype.</p>
+          </article>
+        </section>
+        <section class="method-section" aria-labelledby="method-golden-title">
+          <div class="method-section-header">
+            <h2 id="method-golden-title">Golden test cases and boundary conditions</h2>
+            <p>G1 to G10 test the statute and dates (synthetic facts unless named). G11 to G27 test the economic engine. Every engine case is an automated regression test against the core module, and the cap and break-even cases are recomputed by an independent Python oracle. Expected outputs are the specification’s reading of the statute and must be confirmed by a reviewer before the rules are treated as reviewed.</p>
+          </div>
+          <div class="method-scroll method-scroll-tall" tabindex="0" role="region" aria-label="Golden test table. Scroll to see all cases.">
+            <table class="method-table method-table-golden">
+              <caption class="method-caption">Cases G1 to G27, E6 / E6b and V1 to V9. Rules unreviewed by a tax professional.</caption>
+              <thead>
+                <tr><th scope="col">#</th><th scope="col">Case</th><th scope="col">Input</th><th scope="col">Expected</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">G1a</th><td>Gross-assets limit by issuance date</td><td>Stock issued Jul 4, 2025 vs Jul 5, 2025</td><td>$50M test vs $75M test</td></tr>
+                <tr><th scope="row">G1b</th><td>Exclusion schedule by acquisition date</td><td>Primary purchase acquired Jul 4, 2025 vs Jul 5, 2025</td><td>More-than-5-year cliff vs 3/4/5-year tiers; $10M vs $15M dollar limit</td></tr>
+                <tr><th scope="row">G1c</th><td>Dates straddle the amendment</td><td>Preferred acquired 2023, converted under § 1202(f) into common issued Aug 2025</td><td>Exclusion schedule from 2023 acquisition (old regime); lot flagged “regime: needs review”</td></tr>
+                <tr><th scope="row">G2</th><td>Threshold equality</td><td>Post-regime; documented gross assets exactly $75,000,000 immediately after issuance</td><td>C4 = documented indicator (not exceeded)</td></tr>
+                <tr><th scope="row">G3</th><td>Threshold exceeded</td><td>Post-regime; documented gross assets $75,000,001 after issuance</td><td>C4 = documented disqualifier</td></tr>
+                <tr><th scope="row">G4</th><td>Announced round only</td><td>Announced round $100M; no primary or closing detail</td><td>C4 = potential concern (not a disqualifier)</td></tr>
+                <tr><th scope="row">G5</th><td>Historic $50M crossing</td><td>Stock issued after Jul 4, 2025; company documented above $50M in 2022, never above $75M</td><td>C3 = documented indicator for the new issuance; old-regime lots unaffected</td></tr>
+                <tr><th scope="row">G6</th><td>Secondary acquisition</td><td>Fund bought shares from an existing holder</td><td>C2 = documented disqualifier (no (f) or (h) exception)</td></tr>
+                <tr><th scope="row">G7</th><td>SAFE</td><td>SAFE purchased Mar 1, 2021; converted Jun 1, 2022</td><td>Two candidate start dates; earlier marked contested</td></tr>
+                <tr><th scope="row">G8</th><td>Convertible note</td><td>Note Jan 2021; converted Jan 2023</td><td>Holding period from conversion</td></tr>
+                <tr><th scope="row">G9</th><td>Pre-regime cliff</td><td>Acquired Dec 6, 2021 (documented)</td><td>Statutory boundary = first day held more than 5 years; buffer date shown separately; 0% before</td></tr>
+                <tr><th scope="row">G10</th><td>Missing evidence</td><td>Lot with no facts beyond announcement</td><td>All C1 to C10 insufficient evidence; no summary label rendered</td></tr>
+                <tr><th scope="row">G11</th><td>Sell now</td><td>P₀ $1,000,000; B $200,000; e₀ 0</td><td>V₀ = $809,600</td></tr>
+                <tr><th scope="row">G12</th><td>Break-even</td><td>r 15%, T 0.5, p 100%, e_T 1</td><td>P∗ = $868,199; d∗ = 13.2%</td></tr>
+                <tr><th scope="row">G13</th><td>Liquidity risk</td><td>p 60%, R $500,000</td><td>P∗ = $1,113,665; d∗ = −11.4%</td></tr>
+                <tr><th scope="row">G14</th><td>Costs</td><td>c 3%</td><td>V₀ = $786,740; P∗ = $869,778</td></tr>
+                <tr><th scope="row">G15</th><td>Post-regime tier</td><td>e₀ 0.75 → e_T 1</td><td>V₀ = $936,400; P∗ = $1,004,177</td></tr>
+                <tr><th scope="row">G16</th><td>Lot flip</td><td>PRD section 6.5 inputs</td><td>Flip at V_H = $1,312,525</td></tr>
+                <tr><th scope="row">G17</th><td>Limit binds, 100% tier</td><td>G $800,000; e 1; K $500,000</td><td>X = $500,000; tax $71,400 (23.8% of $300,000)</td></tr>
+                <tr><th scope="row">G18</th><td>Limit binds, 75% tier</td><td>G $800,000; e 0.75; K $500,000</td><td>X = $375,000; section 1202 gain $125,000 at 28%; $300,000 at 20%; NIIT on $425,000; tax $111,150</td></tr>
+                <tr><th scope="row">G19</th><td>Limit binds, 50% tier</td><td>G $800,000; e 0.5; K $500,000</td><td>X = $250,000; tax $150,900</td></tr>
+                <tr><th scope="row">G20</th><td>Binding-limit display</td><td>Any case with G &gt; K</td><td>Result tagged “cap binding: unreviewed”; not used in headline P∗</td></tr>
+                <tr><th scope="row">G21</th><td>Fund vs LP values</td><td>P $1,000,000; B $200,000; E $10,000; κ 20%; ω 50%; e 0</td><td>Proceeds $1,000,000; distributable $830,000; LP cash $415,000; LP gain $320,000; LP after-tax $338,840</td></tr>
+                <tr><th scope="row">G22</th><td>No buyer</td><td>p 0; R $500,000; r 15%; T 0.5</td><td>V_W = $466,252; break-even “not applicable”</td></tr>
+                <tr><th scope="row">G23</th><td>Residual dominates</td><td>p 50%; R $2,000,000</td><td>“Waiting at least as good at any price”; P∗ $0; no negative price</td></tr>
+                <tr><th scope="row">G24</th><td>Infeasible cash need</td><td>L $2,000,000</td><td>“Infeasible: shortfall $1,000,000”</td></tr>
+                <tr><th scope="row">G25</th><td>Invalid input</td><td>R missing; or p = 1.2; or scenario probabilities sum to 0.5</td><td>Calculation blocked with error list</td></tr>
+                <tr><th scope="row">G26</th><td>Partial sale with fixed cost</td><td>F $20,000 per sale; f 50%; p 60%; R $500,000</td><td>Evaluated independently; value below the linear interpolation</td></tr>
+                <tr><th scope="row">G27</th><td>Unknown eligibility</td><td>Any condition at insufficient evidence</td><td>Two labelled results (e_T = 0 and statutory e_T); none selected</td></tr>
+                <tr><th scope="row">E6 / E6b</th><td>T = 0</td><td>Base case with T = 0; then P_T = $900K</td><td>V₀ $809,600, V_W $1,000,000, P∗ $809,600; then V_W $900,000 (not “identical”)</td></tr>
+                <tr><th scope="row">V1</th><td>Liquidity vs fund cash</td><td>L = $900K; basis $200K; expenses $10K; carry 20%; ω 50%</td><td>Infeasible; shortfall $70,000 against distributable $830,000</td></tr>
+                <tr><th scope="row">V2</th><td>Unknown fund</td><td>One lot with fund = null</td><td>Blocked, not ranked</td></tr>
+                <tr><th scope="row">V3 / V4</th><td>Uncertain treatment</td><td>e_T 50% at 1, 50% at 0; then e₀ 50/50</td><td>P∗ $958,455; V₀ $904,800</td></tr>
+                <tr><th scope="row">V5</th><td>Uncertain treatment (bad branch probabilities)</td><td>Probabilities sum to 0.4</td><td>Invalid</td></tr>
+                <tr><th scope="row">V6 / V6b / V6c</th><td>Range vs nonexistence</td><td>p = 0.4, R = $500K, max price $1.1M; same with default range; p = 0</td><td>Outside range; P∗ $1,420,498; undefined (no buyer)</td></tr>
+                <tr><th scope="row">V7 to V9</th><td>§ 1202(b) limit</td><td>Post, prior $4M, basis $200K; pre, prior $9.5M, basis $100K; post, prior $20M</td><td>K $11M; $1M (10× basis wins); $0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="method-table-note"><strong>Also tested:</strong> G ≤ 0 (no tax); K = 0 (no exclusion); T = 0 (“no waiting period”); break-even in the loss region (flagged); conditional price scenarios (expectation taken only over the buyer state); non-conforming state rate on full gain; synthetic tag on every derived output; browser and Node runs of the core give identical results.</p>
+        </section>
+        <section class="method-section" aria-labelledby="method-verify-title">
+          <div class="method-section-header">
+            <h2 id="method-verify-title">Read the sources and run the tests</h2>
+            <p>The specification and both test files are in the repository. Open them directly, or run the tests yourself.</p>
+          </div>
+          <div class="method-card-grid">
+            <article class="method-card">
+              <h3 class="method-card-title">Files</h3>
+              <ul class="method-list method-links">
+                <li><a href="./docs/PRD_v1.2.md">docs/PRD_v1.2.md</a> <span class="method-link-note">the full specification</span></li>
+                <li><a href="./tests/engine.test.js">tests/engine.test.js</a> <span class="method-link-note">the engine regression tests</span></li>
+                <li><a href="./tests/oracle.py">tests/oracle.py</a> <span class="method-link-note">the independent Python oracle</span></li>
+              </ul>
+            </article>
+            <article class="method-card">
+              <h3 class="method-card-title">Run them</h3>
+              <p class="method-card-copy">From the repository root. Use whichever Python command your system provides.</p>
+              <pre class="method-commands" tabindex="0" aria-label="Test commands. Scroll horizontally for long lines.">npm test
+python3 tests/oracle.py
+python tests/oracle.py</pre>
+            </article>
+          </div>
+        </section>
+      </section>
 
       <footer class="site-footer">
         Not tax, legal or investment advice. ExitClock compares alternatives under stated assumptions; it does not decide whether any stock is QSBS and does not recommend a sale, hold or price.
