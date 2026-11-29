@@ -1,3 +1,5 @@
+import { announce } from './announce.js';
+
 const engine = window.ExitClock;
 
 if (!engine || typeof engine.lotChoice !== 'function') {
@@ -149,6 +151,9 @@ function syncControls() {
   for (const control of controls) {
     control.input.value = state[control.key];
     control.output.textContent = control.format(state[control.key]);
+    control.input.setAttribute('aria-valuetext', control.key === 'H'
+      ? `${state.H} ${state.H === 1 ? 'year' : 'years'}`
+      : control.format(state[control.key]));
   }
   for (const button of elements.ownershipButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.ownership === state.ownership));
@@ -224,10 +229,15 @@ function render() {
   else renderRanked(result);
 }
 
+function announceResult() {
+  announce(`${elements.outcome.textContent} ${elements.edge.textContent} ${elements.flipLead.textContent} ${elements.flipValue.textContent}`.replace(/\s+/g, ' ').trim());
+}
+
 for (const control of controls) {
   control.input.addEventListener('input', () => {
     state[control.key] = Number(control.input.value);
     render();
+    announceResult();
   });
 }
 
@@ -235,6 +245,7 @@ for (const button of elements.ownershipButtons) {
   button.addEventListener('click', () => {
     state.ownership = button.dataset.ownership;
     render();
+    announceResult();
   });
 }
 

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ExitClock is an open-source research prototype using synthetic numbers and unreviewed rules.">
   <title>ExitClock</title>
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
@@ -19,7 +20,7 @@
 <body>
   <div class="site-shell">
     <header class="site-header">
-      <div class="brand" aria-label="ExitClock">
+      <div class="brand">
         <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
           <circle cx="15" cy="15" r="12" fill="none" stroke="#2A323E" stroke-width="3"></circle>
           <path d="M15 3 A12 12 0 0 1 27 15" fill="none" stroke="#D4FF3A" stroke-width="3" stroke-linecap="round"></path>
@@ -43,11 +44,13 @@
     </header>
 
     <main class="site-main" id="main-content">
+      <p class="visually-hidden" id="live-status" role="status" aria-live="polite" aria-atomic="true"></p>
+
       <section class="route-section workbench" id="workbench" data-route="workbench" aria-label="Workbench">
         <section class="workbench-hero" aria-labelledby="workbench-verdict">
           <div class="hero-copy">
             <p class="eyebrow">A $1,000,000 BID · $200,000 BASIS · <span id="regime-label">PRE-JULY 2025 STOCK</span></p>
-            <h1 class="verdict" id="workbench-verdict">
+            <h1 class="verdict" id="workbench-verdict" tabindex="-1">
               <span id="verdict-lead">Loading comparison</span>
               <span id="verdict-number" data-tone="lime"></span>
             </h1>
@@ -79,28 +82,28 @@
           <div class="control-field">
             <div class="control-label-row">
               <label for="buyer">Chance a buyer is still there</label>
-              <output id="buyer-output" for="buyer">60%</output>
+              <output id="buyer-output" for="buyer" aria-live="off">60%</output>
             </div>
             <input class="range-input" id="buyer" type="range" min="0" max="100" step="5" value="60">
           </div>
           <div class="control-field">
             <div class="control-label-row">
               <label for="unsold">Unsold stake worth (of today’s bid)</label>
-              <output id="unsold-output" for="unsold">50%</output>
+              <output id="unsold-output" for="unsold" aria-live="off">50%</output>
             </div>
             <input class="range-input" id="unsold" type="range" min="0" max="100" step="5" value="50">
           </div>
           <div class="control-field">
             <div class="control-label-row">
               <label for="months">Months to the milestone</label>
-              <output id="months-output" for="months">6</output>
+              <output id="months-output" for="months" aria-live="off">6</output>
             </div>
             <input class="range-input" id="months" type="range" min="1" max="24" step="1" value="6">
           </div>
           <div class="control-field">
             <div class="control-label-row">
               <label for="rate">Discount rate</label>
-              <output id="rate-output" for="rate">15%</output>
+              <output id="rate-output" for="rate" aria-live="off">15%</output>
             </div>
             <input class="range-input" id="rate" type="range" min="5" max="30" step="1" value="15">
           </div>
@@ -158,10 +161,10 @@
         <section class="evidence-hero" aria-labelledby="evidence-title">
           <div class="evidence-hero-copy">
             <p class="eyebrow">COMPANY EVIDENCE · FIVE PUBLIC HISTORIES</p>
-            <h1 class="evidence-title" id="evidence-title">What the record shows, <span>and what it can’t.</span></h1>
+            <h1 class="evidence-title" id="evidence-title" tabindex="-1">What the record shows, <span>and what it can’t.</span></h1>
             <p class="evidence-intro">Ten statutory conditions, each scored only on cited public facts. A financing is not a lot, and an announced round is not gross assets.</p>
           </div>
-          <div class="evidence-summary" id="evidence-summary" aria-label="Evidence summary">
+          <div class="evidence-summary" id="evidence-summary" role="group" aria-label="Evidence summary">
             <div class="evidence-summary-card">
               <div class="evidence-summary-value">0</div>
               <div class="evidence-summary-label">eligibility verdicts</div>
@@ -215,7 +218,7 @@
       <section class="route-section lots-screen" id="lots" data-route="lots" aria-label="Lots" hidden>
         <section class="lots-hero" aria-labelledby="lots-title">
           <p class="eyebrow">ONE FUND · TWO LOTS · EACH BID $1,000,000 TODAY</p>
-          <h1 class="lots-title" id="lots-title"><span id="lots-outcome">Loading lot comparison</span> <span class="lots-edge" id="lots-edge" data-tone="muted"></span></h1>
+          <h1 class="lots-title" id="lots-title" tabindex="-1"><span id="lots-outcome">Loading lot comparison</span> <span class="lots-edge" id="lots-edge" data-tone="muted"></span></h1>
           <p class="lots-intro">There is no fixed order. Selling the tax-free lot now defers tax on the other; selling the taxable lot now keeps the exclusion for later growth. Which wins depends on where you think the company is headed.</p>
         </section>
 
@@ -284,21 +287,21 @@
             <div class="control-field">
               <div class="control-label-row">
                 <label for="lots-vh">Value of each lot at the later sale</label>
-                <output id="lots-vh-output" for="lots-vh">$1,000,000</output>
+                <output id="lots-vh-output" for="lots-vh" aria-live="off">$1,000,000</output>
               </div>
               <input class="range-input" id="lots-vh" type="range" min="500000" max="4000000" step="50000" value="1000000">
             </div>
             <div class="control-field">
               <div class="control-label-row">
                 <label for="lots-years">Years until the later sale</label>
-                <output id="lots-years-output" for="lots-years">3</output>
+                <output id="lots-years-output" for="lots-years" aria-live="off">3</output>
               </div>
               <input class="range-input" id="lots-years" type="range" min="1" max="7" step="1" value="3">
             </div>
             <div class="control-field">
               <div class="control-label-row">
                 <label for="lots-rate">Discount rate</label>
-                <output id="lots-rate-output" for="lots-rate">15%</output>
+                <output id="lots-rate-output" for="lots-rate" aria-live="off">15%</output>
               </div>
               <input class="range-input" id="lots-rate" type="range" min="5" max="30" step="1" value="15">
             </div>
@@ -334,9 +337,9 @@
             <header class="memo-document-header">
               <div class="memo-heading-group">
                 <p class="memo-kicker">EXIT MEMORANDUM · PREPARED 27 NOV 2026 · RULES 1.2.0</p>
-                <h1 class="memo-title" id="memo-title">Lot X: sell now, or wait <span id="memo-wait-days">17 days</span>?</h1>
+                <h1 class="memo-title" id="memo-title" tabindex="-1">Lot X: sell now, or wait <span id="memo-wait-days">17 days</span>?</h1>
               </div>
-              <div class="memo-stamps" aria-label="Synthetic numbers, rules unreviewed">
+              <div class="memo-stamps" role="group" aria-label="Synthetic numbers, rules unreviewed">
                 <span class="memo-synthetic-stamp">SYNTHETIC</span>
                 <span class="memo-unreviewed-stamp">RULES UNREVIEWED</span>
               </div>
@@ -400,7 +403,7 @@
                 <div><dt>Discount rate</dt><dd>15%</dd></div>
                 <div><dt>Modelled wait</dt><dd id="memo-paper-wait">17 days (T = 17 / 365)</dd></div>
               </dl>
-              <div class="memo-bars" aria-label="Flat-price comparison">
+              <div class="memo-bars" role="group" aria-label="Flat-price comparison">
                 <div class="memo-bar-row">
                   <div class="memo-bar-label"><span>Sell now</span><span id="memo-flat-now">—</span></div>
                   <div class="memo-bar-track" aria-hidden="true"><div class="memo-bar-fill memo-bar-fill-now" id="memo-bar-now"></div></div>
@@ -426,7 +429,7 @@
                 <button class="memo-decision-button" type="button" data-memo-decision="defer" aria-pressed="false">Defer</button>
                 <button class="memo-decision-button" type="button" data-memo-decision="decline" aria-pressed="false">Decline</button>
               </div>
-              <p class="memo-committee-note" id="memo-committee-note">The committee records the decision, not ExitClock. No option is preselected.</p>
+              <p class="memo-committee-note" id="memo-committee-note" aria-live="polite">The committee records the decision, not ExitClock. No option is preselected.</p>
             </section>
 
             <footer class="memo-document-footer">
@@ -440,14 +443,14 @@
               <div class="control-field">
                 <div class="control-label-row">
                   <label for="memo-buyer">Chance a buyer is still there</label>
-                  <output id="memo-buyer-output" for="memo-buyer">60%</output>
+                  <output id="memo-buyer-output" for="memo-buyer" aria-live="off">60%</output>
                 </div>
                 <input class="range-input" id="memo-buyer" type="range" min="5" max="100" step="5" value="60">
               </div>
               <div class="control-field">
                 <div class="control-label-row">
                   <label for="memo-unsold">Unsold stake worth (of today’s bid)</label>
-                  <output id="memo-unsold-output" for="memo-unsold">50%</output>
+                  <output id="memo-unsold-output" for="memo-unsold" aria-live="off">50%</output>
                 </div>
                 <input class="range-input" id="memo-unsold" type="range" min="0" max="100" step="5" value="50">
               </div>
@@ -470,7 +473,7 @@
       <section class="route-section method-screen" id="method" data-route="method" aria-label="Method" hidden>
         <section class="method-hero" aria-labelledby="method-title">
           <p class="eyebrow">METHOD · SPECIFICATION v1.2 · STATIC REFERENCE</p>
-          <h1 class="method-title" id="method-title">How the numbers are made, <span>and where they stop.</span></h1>
+          <h1 class="method-title" id="method-title" tabindex="-1">How the numbers are made, <span>and where they stop.</span></h1>
           <p class="method-intro">This page restates the method from the product requirements document: the scope, the decision model and its formulas, the ten statutory conditions, the assumptions and parameters, the legal guardrails, and the golden tests that pin the engine down. Every example is synthetic.</p>
           <p class="method-notice" role="note"><strong>Rules unreviewed by a tax professional.</strong> The statutory rules specification is built from the statute and law-firm commentary. No independent qualified tax professional has reviewed it. Until one has, the prototype shows evidence and open questions only, and no company-specific conclusion stronger than “documented disqualifying condition, pending review”.</p>
         </section>
@@ -559,7 +562,7 @@
           <article class="method-card">
             <h3 class="method-card-title">Formulas (PRD section 6.3)</h3>
             <p class="method-card-copy">Three values are kept apart. Fund-level transaction proceeds and distributable fund cash are pre-tax amounts the fund actually handles. LP-level after-tax value is a <em>hypothetical</em> figure for an assumed individual LP. Tax is computed on the gain allocated to the LP, which is taxable whether or not cash is distributed, and is never deducted from fund cash.</p>
-            <pre class="method-formulas" tabindex="0" aria-label="Formulas. Scroll horizontally for long lines.">Fund transaction proceeds      N(P)   = P·(1 − c) − F
+            <pre class="method-formulas" tabindex="0" role="region" aria-label="Formulas. Scroll horizontally for long lines.">Fund transaction proceeds      N(P)   = P·(1 − c) − F
 Fund gain                      G_f    = max(0, N − B)
 Distributable fund cash        D(P)   = N − E − κ·G_f
 LP cash                        C_LP   = ω·D
@@ -618,7 +621,7 @@ Max tolerable decline          d∗ = 1 − P∗/P₀
             <h2 id="method-edge-title">Edge cases: required outputs</h2>
             <p>Each condition below has one defined output. The engine never extrapolates and never picks a side when evidence is missing.</p>
           </div>
-          <div class="method-scroll" tabindex="0" role="region" aria-labelledby="method-edge-title">
+          <div class="method-scroll" tabindex="0" role="region" aria-label="Edge case table. Scroll to see all rows.">
             <table class="method-table method-table-edge">
               <thead>
                 <tr><th scope="col">Condition</th><th scope="col">Required output</th></tr>
@@ -938,7 +941,7 @@ Max tolerable decline          d∗ = 1 − P∗/P₀
             <article class="method-card">
               <h3 class="method-card-title">Run them</h3>
               <p class="method-card-copy">From the repository root. Use whichever Python command your system provides.</p>
-              <pre class="method-commands" tabindex="0" aria-label="Test commands. Scroll horizontally for long lines.">npm test
+              <pre class="method-commands" tabindex="0" role="region" aria-label="Test commands. Scroll horizontally for long lines.">npm test
 python3 tests/oracle.py
 python tests/oracle.py</pre>
             </article>
@@ -946,10 +949,11 @@ python tests/oracle.py</pre>
         </section>
       </section>
 
-      <footer class="site-footer">
-        Not tax, legal or investment advice. ExitClock compares alternatives under stated assumptions; it does not decide whether any stock is QSBS and does not recommend a sale, hold or price.
-      </footer>
     </main>
+
+    <footer class="site-footer">
+      Not tax, legal or investment advice. ExitClock compares alternatives under stated assumptions; it does not decide whether any stock is QSBS and does not recommend a sale, hold or price.
+    </footer>
   </div>
 </body>
 </html>

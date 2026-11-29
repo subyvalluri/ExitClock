@@ -1,4 +1,5 @@
 import { ex } from './compare-input.js';
+import { announce } from './announce.js';
 
 const engine = window.ExitClock;
 
@@ -156,8 +157,10 @@ function renderEconomics() {
   elements.paperUnsold.textContent = `${state.R}% of today’s bid`;
   elements.paperWait.textContent = `${WAIT_DAYS} days (T = ${WAIT_DAYS} / 365)`;
   elements.buyerInput.value = state.p;
+  elements.buyerInput.setAttribute('aria-valuetext', `${state.p}% chance`);
   elements.buyerOutput.textContent = `${state.p}%`;
   elements.unsoldInput.value = state.R;
+  elements.unsoldInput.setAttribute('aria-valuetext', `${state.R}% of today’s bid`);
   elements.unsoldOutput.textContent = `${state.R}%`;
 
   elements.flatNow.textContent = formatMoney(currentResult.V0);
@@ -309,16 +312,22 @@ function buildMemoText() {
   ].join('\n');
 }
 
+function announceResult() {
+  announce(`Break-even price ${elements.breakEven.textContent}. ${elements.breakEvenNote.textContent}. Sell now nets ${elements.sellNow.textContent}.`);
+}
+
 elements.buyerInput.addEventListener('input', () => {
   state.p = Number(elements.buyerInput.value);
   elements.copyStatus.textContent = '';
   renderEconomics();
+  announceResult();
 });
 
 elements.unsoldInput.addEventListener('input', () => {
   state.R = Number(elements.unsoldInput.value);
   elements.copyStatus.textContent = '';
   renderEconomics();
+  announceResult();
 });
 
 for (const button of elements.decisionButtons) {

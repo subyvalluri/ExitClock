@@ -1,4 +1,5 @@
 import { ex } from './compare-input.js';
+import { announce } from './announce.js';
 
 const engine = window.ExitClock;
 
@@ -34,10 +35,10 @@ const elements = {
   regimeButtons: Array.from(document.querySelectorAll('.regime-button')),
 };
 const controls = [
-  { input: byId('buyer'), output: byId('buyer-output'), key: 'p', suffix: '%' },
-  { input: byId('unsold'), output: byId('unsold-output'), key: 'R', suffix: '%' },
-  { input: byId('months'), output: byId('months-output'), key: 'months', suffix: '' },
-  { input: byId('rate'), output: byId('rate-output'), key: 'rate', suffix: '%' },
+  { input: byId('buyer'), output: byId('buyer-output'), key: 'p', suffix: '%', valueText: (v) => `${v}% chance` },
+  { input: byId('unsold'), output: byId('unsold-output'), key: 'R', suffix: '%', valueText: (v) => `${v}% of today’s bid` },
+  { input: byId('months'), output: byId('months-output'), key: 'months', suffix: '', valueText: (v) => `${v} ${v === 1 ? 'month' : 'months'}` },
+  { input: byId('rate'), output: byId('rate-output'), key: 'rate', suffix: '%', valueText: (v) => `${v}%` },
 ];
 const sensitivityCells = [];
 let currentMemoLine = '';
@@ -121,6 +122,7 @@ function syncControls() {
   for (const control of controls) {
     control.input.value = state[control.key];
     control.output.textContent = `${state[control.key]}${control.suffix}`;
+    control.input.setAttribute('aria-valuetext', control.valueText(state[control.key]));
   }
   for (const button of elements.regimeButtons) {
     button.setAttribute('aria-pressed', String(Number(button.dataset.e0) === state.e0));
@@ -190,7 +192,10 @@ function renderSensitivity() {
     cell.button.dataset.tone = presentation.tone;
     cell.button.dataset.kind = result.breakEven.kind;
     cell.button.setAttribute('aria-pressed', String(selected));
-    cell.button.setAttribute('aria-label', `${cell.p}% buyer, ${cell.unsold}% unsold: ${presentation.text}`);
+    const meaning = result.breakEven.kind !== 'price'
+      ? ''
+      : result.breakEven.dstar >= 0 ? ', waiting survives a drop' : ', the price must rise';
+    cell.button.setAttribute('aria-label', `${cell.p}% buyer, ${cell.unsold}% unsold: ${presentation.text}${meaning}`);
   }
 }
 
@@ -224,10 +229,16 @@ function buildSensitivityGrid() {
   }
 }
 
+function announceResult() {
+  const change = elements.breakEvenChange.hidden ? '' : ` ${elements.breakEvenChange.textContent}`;
+  announce(`${elements.verdictLead.textContent} ${elements.verdictNumber.textContent}. Break-even price ${elements.breakEvenValue.textContent}${change}. Sell now nets ${elements.sellNowValue.textContent}.`);
+}
+
 for (const control of controls) {
   control.input.addEventListener('input', () => {
     state[control.key] = Number(control.input.value);
     render();
+    announceResult();
   });
 }
 
@@ -235,6 +246,7 @@ for (const button of elements.regimeButtons) {
   button.addEventListener('click', () => {
     state.e0 = Number(button.dataset.e0);
     render();
+    announceResult();
   });
 }
 
@@ -244,6 +256,7 @@ elements.grid.addEventListener('click', (event) => {
   state.p = Number(button.dataset.p);
   state.R = Number(button.dataset.unsold);
   render();
+  announceResult();
 });
 
 elements.copyMemo.addEventListener('click', async () => {
