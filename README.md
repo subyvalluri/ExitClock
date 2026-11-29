@@ -6,7 +6,7 @@ ExitClock is an open-source research prototype. It compares selling now with wai
 
 > **Not tax, legal or investment advice.** All dollar figures are synthetic. The statutory rules have not been reviewed by a tax professional. ExitClock does not determine whether any stock is QSBS and does not recommend a sale, hold or price. Not affiliated with or endorsed by any venture firm.
 
-**Live demo:** https://USERNAME.github.io/ExitClock/
+**Live demo:** https://subyvalluri.github.io/ExitClock/
 
 ## Screenshots
 All figures are synthetic. Captured at 1280px wide (the last at 390px) with the default inputs.
